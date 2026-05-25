@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillBridge — Freelancer Hiring Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pri:#1a1a2e;--acc:#e94560;--acc2:#0f3460;--gold:#f5a623;--ok:#22c55e;
+  --s1:#fff;--s2:#f8f7ff;--s3:#f0eeff;--t1:#1a1a2e;--t2:#64647a;--t3:#9898aa;
+  --bd:#e8e8f0;--sh:0 4px 24px rgba(26,26,46,.10);--sh2:0 12px 48px rgba(26,26,46,.15);
+  --r:16px;--rs:10px;--fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--fb);background:var(--s2);color:var(--t1);min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+
+/* ===== SIDEBAR ===== */
+.app{display:flex;min-height:100vh}
+.sidebar{width:264px;background:var(--pri);display:flex;flex-direction:column;
+  position:fixed;height:100vh;left:0;top:0;z-index:100;transition:transform .3s;overflow-y:auto}
+.sb-logo{padding:28px 22px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-logo .lt{font-family:var(--fd);font-size:21px;font-weight:800;color:#fff;letter-spacing:-.5px}
+.sb-logo .lt span{color:var(--acc)}
+.sb-logo .tag{font-size:10px;color:rgba(255,255,255,.35);letter-spacing:1.5px;margin-top:2px;text-transform:uppercase}
+.sb-nav{padding:16px 10px;flex:1}
+.nl{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.28);
+  padding:0 12px;margin:14px 0 6px}
+.ni{display:flex;align-items:center;gap:11px;padding:11px 13px;border-radius:10px;
+  cursor:pointer;color:rgba(255,255,255,.55);font-size:13.5px;font-weight:500;
+  transition:all .2s;margin-bottom:2px;text-decoration:none}
+.ni:hover{background:rgba(255,255,255,.07);color:#fff}
+.ni.active{background:var(--acc);color:#fff}
+.ni .ico{font-size:17px;width:20px;text-align:center}
+.nbadge{margin-left:auto;background:var(--acc);color:#fff;font-size:10px;font-weight:700;
+  padding:2px 6px;border-radius:20px;min-width:18px;text-align:center}
+.nbadge.gd{background:var(--gold)}
+.sb-user{padding:14px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;gap:11px;cursor:pointer}
+.sb-user:hover{background:rgba(255,255,255,.04)}
+.uav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--fd);font-weight:700;font-size:13px;color:#fff;flex-shrink:0}
+.uinfo .un{font-size:13px;font-weight:500;color:#fff}
+.uinfo .ur{font-size:11px;color:rgba(255,255,255,.38)}
+
+/* ===== MAIN ===== */
+.main{margin-left:264px;flex:1}
+.topbar{background:#fff;border-bottom:1px solid var(--bd);padding:14px 28px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+.tb-title{font-family:var(--fd);font-size:18px;font-weight:700;flex:1}
+.tb-search{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd);
+  border-radius:10px;padding:8px 13px;width:260px}
+.tb-search input{border:none;background:transparent;font-family:var(--fb);font-size:13px;
+  outline:none;color:var(--t1);width:100%}
+.nb-btn{position:relative;width:38px;height:38px;border-radius:10px;background:var(--s2);
+  border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:17px;color:var(--t2);transition:all .2s}
+.nb-btn:hover{background:var(--s3)}
+.nd{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--acc);
+  border-radius:50%;border:2px solid #fff}
+
+/* ===== PAGE ===== */
+.page{padding:28px;display:none}
+.page.show{display:block}
+.pv{display:none}
+.pv.show{display:block}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--rs);
+  font-family:var(--fb);font-size:13.5px;font-weight:500;cursor:pointer;border:none;
+  transition:all .2s;text-decoration:none}
+.bp{background:var(--acc);color:#fff}
+.bp:hover{background:#c73a52;transform:translateY(-1px);box-shadow:0 8px 20px rgba(233,69,96,.3)}
+.bs{background:var(--s2);color:var(--t1);border:1px solid var(--bd)}
+.bs:hover{background:var(--s3)}
+.bd2{background:var(--pri);color:#fff}
+.bd2:hover{background:#2d2d4e}
+.bo{background:transparent;border:2px solid var(--acc);color:var(--acc)}
+.bo:hover{background:var(--acc);color:#fff}
+.bsm{padding:7px 14px;font-size:12.5px}
+.blg{padding:14px 28px;font-size:15px;font-weight:600}
+
+/* ===== CARD ===== */
+.card{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:22px;box-shadow:var(--sh)}
+.card-sm{padding:14px;border-radius:var(--rs)}
+
+/* ===== STATS ===== */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.sc{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:22px;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.sc.acc::before{background:var(--acc)}
+.sc.bl::before{background:#3b82f6}
+.sc.gd::before{background:var(--gold)}
+.sc.gn::before{background:var(--ok)}
+.sico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:19px;margin-bottom:14px}
+.sico.acc{background:#fff0f3;color:var(--acc)}
+.sico.bl{background:#eff6ff;color:#3b82f6}
+.sico.gd{background:#fffbeb;color:var(--gold)}
+.sico.gn{background:#f0fdf4;color:var(--ok)}
+.sv{font-family:var(--fd);font-size:26px;font-weight:800}
+.sl{font-size:12px;color:var(--t2);margin-top:3px}
+.sch{font-size:11px;color:var(--ok);margin-top:6px;font-weight:500}
+.sch.dn{color:var(--acc)}
+
+/* ===== SECTION HEADER ===== */
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.stitle{font-family:var(--fd);font-size:17px;font-weight:700}
+.slink{font-size:13px;color:var(--acc);cursor:pointer;font-weight:500}
+.slink:hover{text-decoration:underline}
+
+/* ===== FREELANCER CARDS ===== */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fc{background:#fff;border-radius:var(--r);border:1px solid var(--bd);
+  padding:22px;transition:all .25s;cursor:pointer;position:relative}
+.fc:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--acc)}
+.fch{display:flex;align-items:flex-start;gap:13px;margin-bottom:14px}
+.fav{width:50px;height:50px;border-radius:13px;font-family:var(--fd);font-weight:800;
+  font-size:17px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fn{font-family:var(--fd);font-size:15px;font-weight:700}
+.ft{font-size:12px;color:var(--t2);margin-top:2px}
+.fr{font-size:12px;font-weight:600;color:var(--acc);margin-top:3px}
+.bav{position:absolute;top:14px;right:14px;font-size:10px;font-weight:700;
+  padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.bav.on{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.bav.off{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.fsk{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.sk{background:var(--s3);color:var(--acc2);font-size:11px;font-weight:500;padding:3px 9px;border-radius:5px}
+.fst{display:flex;gap:18px;border-top:1px solid var(--bd);padding-top:12px}
+.fstv{font-family:var(--fd);font-size:14px;font-weight:700}
+.fstl{font-size:10px;color:var(--t3);text-align:center}
+
+/* ===== STATUS BADGES ===== */
+.ts{display:inline-block;font-size:10px;font-weight:700;padding:3px 9px;
+  border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.ts-ok{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+.ts-pn{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.ts-ac{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.ts-rv{background:#fdf4ff;color:#7e22ce;border:1px solid #e9d5ff}
+
+/* ===== TIMELINE ===== */
+.tl{display:flex;flex-direction:column}
+.tli{display:flex;gap:18px;position:relative;padding-bottom:24px}
+.tli:last-child{padding-bottom:0}
+.tll{display:flex;flex-direction:column;align-items:center;width:46px;flex-shrink:0}
+.tld{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-size:19px;flex-shrink:0}
+.tlln{width:2px;flex:1;background:var(--bd);margin-top:7px}
+.tli:last-child .tlln{display:none}
+.tlc{flex:1;padding-top:7px}
+.tlt{font-weight:600;font-size:14px}
+.tls{font-size:12px;color:var(--t2);margin-top:3px}
+.tld2{font-size:11px;color:var(--t3);margin-top:5px}
+
+/* ===== PROGRESS ===== */
+.pb{background:var(--bd);border-radius:100px;height:7px;margin-top:8px}
+.pf{height:100%;border-radius:100px;background:var(--acc);transition:width .5s}
+
+/* ===== CHAT ===== */
+.chatlay{display:grid;grid-template-columns:290px 1fr;height:calc(100vh - 69px);overflow:hidden}
+.clist{border-right:1px solid var(--bd);overflow-y:auto;background:#fff}
+.clh{padding:18px;border-bottom:1px solid var(--bd)}
+.clh h3{font-family:var(--fd);font-size:15px;font-weight:700}
+.ci{padding:14px 18px;display:flex;gap:11px;align-items:center;cursor:pointer;
+  transition:background .15s;border-bottom:1px solid var(--bd)}
+.ci:hover{background:var(--s2)}
+.ci.active{background:var(--s3);border-left:3px solid var(--acc)}
+.cav{width:42px;height:42px;border-radius:12px;font-family:var(--fd);font-weight:700;
+  font-size:14px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cii{flex:1;min-width:0}
+.cin{font-size:13.5px;font-weight:500}
+.cim{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.cit{font-size:10px;color:var(--t3);flex-shrink:0}
+.cwin{display:flex;flex-direction:column;background:var(--s2)}
+.chdr{padding:14px 22px;background:#fff;border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;gap:13px}
+.cmsgs{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:68%}
+.mb{padding:11px 15px;border-radius:15px;font-size:13.5px;line-height:1.5}
+.msg.recv .mb{background:#fff;border:1px solid var(--bd);border-bottom-left-radius:3px}
+.msg.sent{align-self:flex-end}
+.msg.sent .mb{background:var(--acc);color:#fff;border-bottom-right-radius:3px}
+.mt{font-size:10px;color:var(--t3);margin-top:3px;padding:0 3px}
+.msg.sent .mt{text-align:right}
+.cinb{padding:14px 22px;background:#fff;border-top:1px solid var(--bd);
+  display:flex;align-items:center;gap:11px}
+.cinput{flex:1;padding:11px 15px;border:1.5px solid var(--bd);border-radius:12px;
+  font-family:var(--fb);font-size:13.5px;outline:none;color:var(--t1);background:var(--s2)}
+.cinput:focus{border-color:var(--acc);background:#fff}
+.sendbtn{width:42px;height:42px;background:var(--acc);border:none;border-radius:12px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff}
+.sendbtn:hover{background:#c73a52}
+
+/* ===== LOGIN ===== */
+#sl{background:linear-gradient(135deg,var(--pri) 0%,#0f3460 50%,#16213e 100%);
+  align-items:center;justify-content:center;padding:28px}
+.lc{display:flex;width:100%;max-width:980px;background:#fff;border-radius:22px;
+  overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.ll{flex:1;background:linear-gradient(160deg,#1a1a2e 0%,#0f3460 100%);
+  padding:52px 44px;display:flex;flex-direction:column;justify-content:space-between}
+.ll-logo{font-family:var(--fd);font-size:26px;font-weight:800;color:#fff}
+.ll-logo span{color:var(--acc)}
+.ll h2{font-family:var(--fd);font-size:34px;font-weight:800;color:#fff;line-height:1.2;margin-top:44px}
+.ll h2 span{color:var(--acc)}
+.ll p{color:rgba(255,255,255,.6);font-size:15px;line-height:1.6;margin-top:14px}
+.lf{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+.lfi{display:flex;align-items:center;gap:13px;color:rgba(255,255,255,.8)}
+.lfic{width:34px;height:34px;background:rgba(233,69,96,.2);border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--acc);flex-shrink:0}
+.lfit{font-size:13px}
+.lr{width:400px;padding:52px 44px;display:flex;flex-direction:column;justify-content:center}
+.lr h3{font-family:var(--fd);font-size:26px;font-weight:800;color:var(--t1);margin-bottom:6px}
+.lr>p{color:var(--t2);font-size:13px;margin-bottom:28px}
+.fg2{margin-bottom:17px}
+.fl{font-size:12.5px;font-weight:500;color:var(--t1);margin-bottom:7px;display:block}
+.fi{width:100%;padding:12px 14px;border:1.5px solid var(--bd);border-radius:9px;
+  font-family:var(--fb);font-size:13.5px;color:var(--t1);background:var(--s2);
+  transition:border-color .2s;outline:none}
+.fi:focus{border-color:var(--acc);background:#fff}
+.fi::placeholder{color:var(--t3)}
+.rtog{display:flex;gap:9px;margin-bottom:22px}
+.rb{flex:1;padding:11px;border:1.5px solid var(--bd);border-radius:9px;text-align:center;
+  cursor:pointer;transition:all .2s;background:var(--s2)}
+.rb.active{border-color:var(--acc);background:#fff0f3}
+.rb .ri{font-size:20px;margin-bottom:3px}
+.rb .rl{font-size:12px;font-weight:500;color:var(--t2)}
+.rb.active .rl{color:var(--acc)}
+.div{text-align:center;color:var(--t3);font-size:12px;margin:17px 0;position:relative}
+.div::before,.div::after{content:'';position:absolute;top:50%;width:38%;height:1px;background:var(--bd)}
+.div::before{left:0}.div::after{right:0}
+.socbtn{width:100%;padding:11px;border:1.5px solid var(--bd);border-radius:9px;
+  background:#fff;font-family:var(--fb);font-size:13px;font-weight:500;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;transition:all .2s;
+  color:var(--t1);margin-bottom:9px}
+.socbtn:hover{background:var(--s2)}
+.tarow{display:flex;background:var(--s2);border-radius:9px;padding:3px;margin-bottom:22px}
+.tabtn{flex:1;padding:9px;text-align:center;border-radius:7px;cursor:pointer;font-size:12.5px;
+  font-weight:500;color:var(--t2);transition:all .2s;border:none;background:transparent}
+.tabtn.active{background:#fff;color:var(--t1);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ap{display:none}.ap.active{display:block}
+
+/* ===== NOTIF PANEL ===== */
+.np{position:fixed;top:0;right:0;bottom:0;width:370px;background:#fff;
+  box-shadow:-8px 0 48px rgba(0,0,0,.15);z-index:200;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s}
+.np.open{transform:translateX(0)}
+.nov{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:199;display:none}
+.nov.open{display:block}
+.nph{padding:22px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+.nph h3{font-family:var(--fd);font-size:17px;font-weight:700}
+.nclose{width:30px;height:30px;border-radius:7px;background:var(--s2);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--t2)}
+.nlist{flex:1;overflow-y:auto;padding:14px}
+.nitem{display:flex;gap:13px;padding:13px;border-radius:11px;margin-bottom:7px;
+  background:var(--s2);cursor:pointer;transition:all .2s;position:relative}
+.nitem:hover{background:var(--s3)}
+.nitem.unr{background:#fff0f3}
+.nitem.unr::before{content:'';position:absolute;left:13px;top:19px;width:5px;height:5px;
+  background:var(--acc);border-radius:50%}
+.nico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:17px;flex-shrink:0}
+.nib{flex:1}
+.nit{font-size:13px;font-weight:500}
+.nid{font-size:12px;color:var(--t2);margin-top:2px;line-height:1.4}
+.nit2{font-size:11px;color:var(--t3);margin-top:5px}
+
+/* ===== AVATAR COLORS ===== */
+.c1{background:linear-gradient(135deg,#e94560,#ff8c69)}
+.c2{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
+.c3{background:linear-gradient(135deg,#22c55e,#4ade80)}
+.c4{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+.c5{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
+.c6{background:linear-gradient(135deg,#0f3460,#1e4d8c)}
+.c7{background:linear-gradient(135deg,#ec4899,#f472b6)}
+.c8{background:linear-gradient(135deg,#14b8a6,#2dd4bf)}
+
+/* ===== UX PAGES ===== */
+.ux-hero{background:linear-gradient(135deg,var(--pri),var(--acc2));border-radius:var(--r);
+  padding:36px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden}
+.ux-hero::after{content:'';position:absolute;right:-80px;top:-80px;width:280px;height:280px;
+  border-radius:50%;background:rgba(233,69,96,.15)}
+.ux-hero h1{font-family:var(--fd);font-size:28px;font-weight:800;position:relative;z-index:1}
+.ux-hero p{color:rgba(255,255,255,.7);font-size:14px;margin-top:8px;max-width:560px;
+  line-height:1.6;position:relative;z-index:1}
+.ux-tag{display:inline-block;background:var(--acc);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:.5px}
+
+/* PERSONA CARD */
+.persona{background:#fff;border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin-bottom:20px}
+.persona-top{padding:28px;display:flex;gap:22px;align-items:flex-start;
+  border-bottom:1px solid var(--bd);background:linear-gradient(135deg,#f8f7ff,#fff)}
+.p-av{width:72px;height:72px;border-radius:18px;font-family:var(--fd);font-weight:800;
+  font-size:24px;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.p-name{font-family:var(--fd);font-size:20px;font-weight:800}
+.p-role{font-size:13px;color:var(--acc);font-weight:600;margin-top:3px}
+.p-meta{font-size:12.5px;color:var(--t2);margin-top:5px;line-height:1.6}
+.persona-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.pb-sec{padding:22px;border-right:1px solid var(--bd)}
+.pb-sec:last-child{border-right:none}
+.pb-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  color:var(--t3);margin-bottom:12px}
+.pb-item{display:flex;align-items:flex-start;gap:8px;margin-bottom:9px;font-size:13px;line-height:1.4}
+.pb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.pb-dot.acc{background:var(--acc)}
+.pb-dot.gn{background:var(--ok)}
+.pb-dot.gd{background:var(--gold)}
+.pb-dot.bl{background:#3b82f6}
+.quote-block{background:var(--s3);border-left:4px solid var(--acc);
+  border-radius:0 8px 8px 0;padding:14px 18px;margin:0 22px 22px;
+  font-size:13.5px;font-style:italic;color:var(--t2);line-height:1.6}
+
+/* STORYBOARD */
+.sb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sb-step{background:#fff;border-radius:var(--r);border:1px solid var(--bd);
+  overflow:hidden;position:relative}
+.sb-step-top{padding:22px 18px;text-align:center;min-height:140px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sb-num{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;
+  font-family:var(--fd);font-weight:800;font-size:13px;display:flex;align-items:center;
+  justify-content:center;margin:0 auto 12px}
+.sb-icon{font-size:34px;margin-bottom:10px}
+.sb-step-title{font-family:var(--fd);font-size:13px;font-weight:700;margin-bottom:6px}
+.sb-step-desc{font-size:11.5px;color:var(--t2);line-height:1.5}
+.sb-user-quote{background:var(--s2);padding:12px 16px;font-size:11.5px;
+  color:var(--t2);border-top:1px solid var(--bd);font-style:italic;line-height:1.5}
+.sb-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;background:var(--acc);border-radius:50%;display:flex;
+  align-items:center;justify-content:center;color:#fff;font-size:11px;z-index:2;
+  box-shadow:0 2px 8px rgba(233,69,96,.4)}
+.sb-step:last-child .sb-arrow{display:none}
+
+/* WIREFRAME */
+.wf-frame{background:#f5f5f5;border:2px dashed #ccc;border-radius:var(--r);
+  padding:20px;margin-bottom:20px;font-family:monospace}
+.wf-title{font-size:11px;color:#888;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.wf-title::after{content:'';flex:1;height:1px;background:#ddd}
+.wf-nav{background:#333;height:44px;border-radius:7px;display:flex;align-items:center;
+  padding:0 16px;gap:16px;margin-bottom:14px}
+.wf-nav-dot{width:8px;height:8px;border-radius:50%;background:#666}
+.wf-nav-bar{flex:1;height:10px;background:#555;border-radius:4px}
+.wf-nav-btn{width:50px;height:22px;border-radius:4px;background:#666}
+.wf-body{display:grid;gap:12px}
+.wf-block{background:#ddd;border-radius:6px;display:flex;align-items:center;
+  justify-content:center;color:#888;font-size:11px;font-weight:600;letter-spacing:.5px}
+.wf-row{display:grid;gap:10px}
+.wf-sidebar{background:#e0e0e0;border-radius:6px}
+
+/* LOFI */
+.lofi-screen{border:2px solid #333;border-radius:12px;overflow:hidden;
+  background:#fff;max-width:360px;margin:0 auto;box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.lofi-bar{background:#222;height:40px;display:flex;align-items:center;padding:0 14px;gap:8px}
+.lofi-bar .dot{width:8px;height:8px;border-radius:50%}
+.lofi-bar .dot.r{background:#ff5f57}
+.lofi-bar .dot.y{background:#ffbd2e}
+.lofi-bar .dot.g{background:#28ca41}
+.lofi-body{padding:16px}
+.lf-box{background:#f0f0f0;border-radius:6px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;color:#999;
+  font-size:11px;font-weight:600;border:1px dashed #ccc}
+.lf-line{background:#e0e0e0;border-radius:100px;height:8px;margin-bottom:7px}
+.lf-btn{background:#333;border-radius:6px;height:36px;display:flex;align-items:center;
+  justify-content:center;color:#fff;font-size:12px;font-weight:700;margin-bottom:10px}
+.lf-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.lf-card{background:#f8f8f8;border:1px dashed #ccc;border-radius:8px;padding:10px}
+
+/* UX GUIDELINES */
+.ux-g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:24px}
+.ux-g-card{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:22px}
+.ux-g-ico{font-size:28px;margin-bottom:12px}
+.ux-g-title{font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px}
+.ux-g-desc{font-size:13px;color:var(--t2);line-height:1.6}
+.ux-g-rule{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:13px}
+.ux-g-chk{width:18px;height:18px;border-radius:5px;background:var(--ok);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;margin-top:1px}
+.color-swatch{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sw{width:44px;height:44px;border-radius:9px;display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:4px}
+.sw span{font-size:9px;color:#fff;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.typo-row{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ty{padding:10px 14px;background:var(--s2);border-radius:8px}
+.ty-label{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.ty-sample{color:var(--t1)}
+
+/* ===== MISC ===== */
+.wb{background:linear-gradient(135deg,#1a1a2e 0%,#0f3460 100%);border-radius:var(--r);
+  padding:28px 32px;margin-bottom:24px;display:flex;align-items:center;
+  justify-content:space-between;position:relative;overflow:hidden}
+.wb::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+  border-radius:50%;background:rgba(233,69,96,.15)}
+.wb h2{font-family:var(--fd);font-size:22px;font-weight:800;color:#fff}
+.wb p{color:rgba(255,255,255,.6);font-size:13px;margin-top:6px}
+.wb-r{display:flex;gap:10px;position:relative;z-index:1}
+.twoC{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.threeC{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.mainS{display:grid;grid-template-columns:1fr 330px;gap:22px}
+.chip{padding:7px 15px;border-radius:100px;font-size:12.5px;font-weight:500;
+  border:1.5px solid var(--bd);background:#fff;cursor:pointer;transition:all .2s;color:var(--t2)}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.act{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.mc{display:flex;align-items:flex-end;gap:5px;height:56px}
+.mb2{flex:1;background:var(--acc);border-radius:4px 4px 0 0;opacity:.7;transition:opacity .2s}
+.mb2:hover{opacity:1}
+.jc{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:22px;
+  margin-bottom:14px;display:flex;gap:18px;align-items:flex-start;transition:all .2s;cursor:pointer}
+.jc:hover{border-color:var(--acc);box-shadow:var(--sh)}
+.jl{width:50px;height:50px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0}
+.ji{flex:1}.jtt{font-family:var(--fd);font-size:15px;font-weight:700}
+.jco{font-size:12px;color:var(--t2);margin-top:2px}
+.jtag{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.jtg{background:var(--s2);color:var(--t2);font-size:11.5px;padding:3px 9px;border-radius:5px}
+.jbg{font-family:var(--fd);font-size:17px;font-weight:700;color:var(--acc)}
+.jbgl{font-size:11px;color:var(--t3)}
+.pc{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:18px;transition:all .2s}
+.pc:hover{box-shadow:var(--sh)}
+.rev{background:#fff;border-radius:var(--r);border:1px solid var(--bd);padding:18px;margin-bottom:12px}
+.mobMenu{display:none;width:38px;height:38px;background:var(--s2);border:1px solid var(--bd);
+  border-radius:10px;cursor:pointer;align-items:center;justify-content:center;font-size:19px}
+@media(max-width:1000px){
+  .sidebar{transform:translateX(-100%)}.sidebar.mo{transform:translateX(0)}
+  .main{margin-left:0}.mobMenu{display:flex}.sg{grid-template-columns:repeat(2,1fr)}
+  .fg{grid-template-columns:1fr 1fr}.twoC,.mainS{grid-template-columns:1fr}
+  .sb-grid{grid-template-columns:repeat(2,1fr)}.ux-g-grid{grid-template-columns:1fr 1fr}
+  .persona-body{grid-template-columns:1fr}
+  .pb-sec{border-right:none;border-bottom:1px solid var(--bd)}.pb-sec:last-child{border-bottom:none}
+}
+@media(max-width:640px){
+  .page{padding:14px}.sg,.fg{grid-template-columns:1fr}.ll{display:none}.lr{width:100%}
+  .sb-grid{grid-template-columns:1fr 1fr}.ux-g-grid{grid-template-columns:1fr}
+}
+@keyframes fiu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.ain{animation:fiu .4s ease both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- ==================== LOGIN ==================== -->
+<div id="sl" class="screen active">
+  <div class="lc ain">
+    <div class="ll">
+      <div>
+        <div class="ll-logo">Skill<span>Bridge</span></div>
+        <h2>Find the <span>perfect</span> freelancer for your project.</h2>
+        <p>Connect with top talent worldwide. Post jobs, hire experts, and deliver projects on time.</p>
+        <div class="lf">
+          <div class="lfi"><div class="lfic">🔍</div><div class="lfit">Search 50,000+ verified freelancers</div></div>
+          <div class="lfi"><div class="lfic">🛡️</div><div class="lfit">Secure milestone-based payments</div></div>
+          <div class="lfi"><div class="lfic">⚡</div><div class="lfit">Start projects within 24 hours</div></div>
+          <div class="lfi"><div class="lfic">⭐</div><div class="lfit">Average 4.9/5 client satisfaction</div></div>
+        </div>
+      </div>
+      <div style="color:rgba(255,255,255,.3);font-size:11px">© 2025 SkillBridge. All rights reserved.</div>
+    </div>
+    <div class="lr">
+      <h3>Welcome back 👋</h3>
+      <p>Sign in to your account or create a new one</p>
+      <div class="tarow">
+        <button class="tabtn active" onclick="swAuth('login')">Sign In</button>
+        <button class="tabtn" onclick="swAuth('signup')">Create Account</button>
+      </div>
+      <!-- LOGIN -->
+      <div id="a-login" class="ap active">
+        <div style="font-size:12.5px;color:var(--t2);margin-bottom:9px;font-weight:500">I am a...</div>
+        <div class="rtog" style="margin-bottom:18px">
+          <div class="rb active" onclick="setR(this)"><div class="ri">💼</div><div class="rl">Client</div></div>
+          <div class="rb" onclick="setR(this)"><div class="ri">👨‍💻</div><div class="rl">Freelancer</div></div>
+        </div>
+        <div class="fg2"><label class="fl">Email address</label><input type="email" class="fi" value="alex@example.com"></div>
+        <div class="fg2">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">
+            <label class="fl" style="margin:0">Password</label>
+            <span style="font-size:12px;color:var(--acc);cursor:pointer">Forgot password?</span>
+          </div>
+          <input type="password" class="fi" value="password123">
+        </div>
+        <button class="btn bp blg" style="width:100%;justify-content:center" onclick="goApp()">Sign In →</button>
+        <div class="div">or continue with</div>
+        <button class="socbtn"><svg width="17" height="17" viewBox="0 0 48 48"><path fill="#4285F4" d="M44.5 20H24v8.5h11.8C34.7 33.9 29.9 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21c10.5 0 20-7.6 20-21 0-1.4-.1-2.7-.5-4z"/></svg>Continue with Google</button>
+      </div>
+      <!-- SIGNUP -->
+      <div id="a-signup" class="ap">
+        <div style="display:flex;gap:10px;margin-bottom:17px">
+          <div class="fg2" style="flex:1;margin:0"><label class="fl">First name</label><input type="text" class="fi" placeholder="Alex"></div>
+          <div class="fg2" style="flex:1;margin:0"><label class="fl">Last name</label><input type="text" class="fi" placeholder="Kumar"></div>
+        </div>
+        <div class="fg2"><label class="fl">Email</label><input type="email" class="fi" placeholder="you@example.com"></div>
+        <div class="fg2"><label class="fl">Password</label><input type="password" class="fi" placeholder="Min. 8 characters"></div>
+        <div style="font-size:12.5px;color:var(--t2);margin-bottom:9px;font-weight:500">I want to...</div>
+        <div class="rtog">
+          <div class="rb active" onclick="setR(this)"><div class="ri">💼</div><div class="rl">Hire Talent</div></div>
+          <div class="rb" onclick="setR(this)"><div class="ri">👨‍💻</div><div class="rl">Work & Earn</div></div>
+        </div>
+        <button class="btn bp blg" style="width:100%;justify-content:center" onclick="goApp()">Create Account →</button>
+        <div style="text-align:center;font-size:12px;color:var(--t2);margin-top:14px">By signing up you agree to our <span style="color:var(--acc);cursor:pointer">Terms</span> & <span style="color:var(--acc);cursor:pointer">Privacy Policy</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== APP ==================== -->
+<div id="sa" class="screen">
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sb">
+  <div class="sb-logo">
+    <div class="lt">Skill<span>Bridge</span></div>
+    <div class="tag">Freelancer Platform</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="nl">Main</div>
+    <a class="ni active" onclick="sp('dashboard')"><span class="ico">📊</span>Dashboard</a>
+    <a class="ni" onclick="sp('browse')"><span class="ico">🔍</span>Browse Talent</a>
+    <a class="ni" onclick="sp('jobs')"><span class="ico">💼</span>My Jobs<span class="nbadge">3</span></a>
+    <a class="ni" onclick="sp('messages')"><span class="ico">💬</span>Messages<span class="nbadge">5</span></a>
+    <div class="nl">Tracking</div>
+    <a class="ni" onclick="sp('history')"><span class="ico">🕐</span>History & Tracking</a>
+    <a class="ni" onclick="sp('projects')"><span class="ico">🚀</span>Active Projects<span class="nbadge gd">2</span></a>
+    <div class="nl">UX Design Process</div>
+    <a class="ni" onclick="sp('needs')"><span class="ico">👥</span>User Needs</a>
+    <a class="ni" onclick="sp('personas')"><span class="ico">🎭</span>Personas</a>
+    <a class="ni" onclick="sp('storyboard')"><span class="ico">🎬</span>Storyboard</a>
+    <a class="ni" onclick="sp('wireframes')"><span class="ico">📐</span>Wireframes</a>
+    <a class="ni" onclick="sp('prototypes')"><span class="ico">📱</span>Lo-fi / Hi-fi</a>
+    <a class="ni" onclick="sp('uxguidelines')"><span class="ico">📏</span>UX Guidelines</a>
+    <div class="nl">Account</div>
+    <a class="ni" onclick="sp('profile')"><span class="ico">👤</span>Profile</a>
+    <a class="ni" onclick="sp('settings')"><span class="ico">⚙️</span>Settings</a>
+  </nav>
+  <div class="sb-user" onclick="sp('profile')">
+    <div class="uav c1">AK</div>
+    <div class="uinfo"><div class="un">Alex Kumar</div><div class="ur">Client Account</div></div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="mobMenu" onclick="toggleSB()">☰</button>
+    <div class="tb-title" id="pt">Dashboard</div>
+    <div class="tb-search"><span style="color:var(--t3)">🔍</span><input placeholder="Search freelancers, skills..."></div>
+    <div class="nb-btn" onclick="openN()">🔔<div class="nd"></div></div>
+    <div class="uav c1" style="width:38px;height:38px;font-size:13px;cursor:pointer" onclick="sp('profile')">AK</div>
+  </div>
+
+  <!-- ============ PAGES ============ -->
+
+  <!-- DASHBOARD -->
+  <div class="page show pv" id="p-dashboard">
+    <div class="wb ain">
+      <div><h2>Good morning, Alex! ☀️</h2><p>You have 3 active projects and 5 new messages waiting for you.</p></div>
+      <div class="wb-r">
+        <button class="btn bo" onclick="sp('browse')">Browse Talent</button>
+        <button class="btn bp" onclick="sp('jobs')">Post a Job</button>
+      </div>
+    </div>
+    <div class="sg ain d1">
+      <div class="sc acc"><div class="sico acc">💼</div><div class="sv">12</div><div class="sl">Total Projects</div><div class="sch">↑ 3 this month</div></div>
+      <div class="sc bl"><div class="sico bl">👥</div><div class="sv">47</div><div class="sl">Hired Freelancers</div><div class="sch">↑ 8 this month</div></div>
+      <div class="sc gd"><div class="sico gd">💰</div><div class="sv">₹2.4L</div><div class="sl">Total Spent</div><div class="sch">↑ ₹45K this month</div></div>
+      <div class="sc gn"><div class="sico gn">⭐</div><div class="sv">4.9</div><div class="sl">Avg. Rating Given</div><div class="sch">↑ 0.2 from last month</div></div>
+    </div>
+    <div class="mainS ain d2">
+      <div>
+        <div class="sh"><div class="stitle">Active Projects</div><span class="slink" onclick="sp('projects')">View all</span></div>
+        <div class="threeC" style="margin-bottom:26px">
+          <div class="pc"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><div style="font-family:var(--fd);font-size:14px;font-weight:700">E-Commerce App</div><div style="font-size:11px;color:var(--t2);margin-top:2px">Rahul Sharma</div></div><span class="ts ts-ac">Active</span></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:5px"><span>Progress</span><span>68%</span></div><div class="pb"><div class="pf" style="width:68%;background:#3b82f6"></div></div><div style="font-size:11px;color:var(--t3);margin-top:8px">Due: Jan 15, 2025</div></div>
+          <div class="pc"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><div style="font-family:var(--fd);font-size:14px;font-weight:700">Brand Identity</div><div style="font-size:11px;color:var(--t2);margin-top:2px">Priya Nair</div></div><span class="ts ts-rv">Review</span></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:5px"><span>Progress</span><span>90%</span></div><div class="pb"><div class="pf" style="width:90%;background:#8b5cf6"></div></div><div style="font-size:11px;color:var(--t3);margin-top:8px">Due: Jan 8, 2025</div></div>
+          <div class="pc"><div style="display:flex;justify-content:space-between;margin-bottom:12px"><div><div style="font-family:var(--fd);font-size:14px;font-weight:700">SEO Campaign</div><div style="font-size:11px;color:var(--t2);margin-top:2px">Amit Joshi</div></div><span class="ts ts-pn">Pending</span></div><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--t2);margin-bottom:5px"><span>Progress</span><span>25%</span></div><div class="pb"><div class="pf" style="width:25%;background:var(--gold)"></div></div><div style="font-size:11px;color:var(--t3);margin-top:8px">Due: Feb 1, 2025</div></div>
+        </div>
+        <div class="sh"><div class="stitle">Recommended Freelancers</div><span class="slink" onclick="sp('browse')">See all</span></div>
+        <div class="fg">
+          <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c2">RS</div><div><div class="fn">Rahul Sharma</div><div class="ft">Full Stack Developer</div><div class="fr">₹2,500/hr</div></div></div><div class="fsk"><span class="sk">React</span><span class="sk">Node.js</span><span class="sk">MongoDB</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.9</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">87</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">98%</div><div class="fstl">Success</div></div></div></div>
+          <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c5">PN</div><div><div class="fn">Priya Nair</div><div class="ft">UI/UX Designer</div><div class="fr">₹1,800/hr</div></div></div><div class="fsk"><span class="sk">Figma</span><span class="sk">Branding</span><span class="sk">Motion</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.8</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">63</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">97%</div><div class="fstl">Success</div></div></div></div>
+          <div class="fc"><span class="bav off">Busy</span><div class="fch"><div class="fav c4">AJ</div><div><div class="fn">Amit Joshi</div><div class="ft">SEO & Marketing</div><div class="fr">₹1,200/hr</div></div></div><div class="fsk"><span class="sk">SEO</span><span class="sk">Content</span><span class="sk">Analytics</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.7</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">112</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">95%</div><div class="fstl">Success</div></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sh"><div class="stitle">Weekly Activity</div></div>
+        <div class="card" style="margin-bottom:18px">
+          <div style="font-size:12px;color:var(--t2);margin-bottom:12px">Spending (last 7 days)</div>
+          <div class="mc"><div class="mb2" style="height:30%"></div><div class="mb2" style="height:55%"></div><div class="mb2" style="height:40%"></div><div class="mb2" style="height:85%"></div><div class="mb2" style="height:60%"></div><div class="mb2" style="height:95%"></div><div class="mb2" style="height:70%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--t3);margin-top:7px"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        </div>
+        <div class="sh"><div class="stitle">Recent Activity</div></div>
+        <div class="card" style="padding:0">
+          <div style="padding:14px 18px;display:flex;gap:12px;border-bottom:1px solid var(--bd);align-items:flex-start"><div style="width:34px;height:34px;border-radius:9px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">✅</div><div><div style="font-size:13px;font-weight:500">Milestone approved</div><div style="font-size:11.5px;color:var(--t2)">E-Commerce App — ₹25,000</div><div style="font-size:10px;color:var(--t3);margin-top:3px">2 hours ago</div></div></div>
+          <div style="padding:14px 18px;display:flex;gap:12px;border-bottom:1px solid var(--bd);align-items:flex-start"><div style="width:34px;height:34px;border-radius:9px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">💬</div><div><div style="font-size:13px;font-weight:500">New message</div><div style="font-size:11.5px;color:var(--t2)">Priya Nair sent you design files</div><div style="font-size:10px;color:var(--t3);margin-top:3px">4 hours ago</div></div></div>
+          <div style="padding:14px 18px;display:flex;gap:12px;align-items:flex-start"><div style="width:34px;height:34px;border-radius:9px;background:#fff0f3;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🆕</div><div><div style="font-size:13px;font-weight:500">New proposal received</div><div style="font-size:11.5px;color:var(--t2)">For your Python job post</div><div style="font-size:10px;color:var(--t3);margin-top:3px">Yesterday</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BROWSE -->
+  <div class="page pv" id="p-browse">
+    <div style="display:flex;gap:11px;align-items:center;margin-bottom:22px;background:#fff;padding:14px;border-radius:var(--r);border:1px solid var(--bd)">
+      <div style="flex:2;display:flex;align-items:center;gap:9px;background:var(--s2);border:1px solid var(--bd);border-radius:9px;padding:9px 13px"><span style="color:var(--t3)">🔍</span><input style="border:none;background:transparent;font-family:var(--fb);font-size:13px;outline:none;width:100%" value="React Developer"></div>
+      <select style="padding:9px 12px;border:1px solid var(--bd);border-radius:9px;font-family:var(--fb);font-size:12.5px;background:var(--s2);color:var(--t1);outline:none"><option>All Categories</option><option>Development</option><option>Design</option><option>Marketing</option></select>
+      <select style="padding:9px 12px;border:1px solid var(--bd);border-radius:9px;font-family:var(--fb);font-size:12.5px;background:var(--s2);color:var(--t1);outline:none"><option>Any Budget</option><option>Under ₹1,000/hr</option><option>₹1,000–₹2,500/hr</option><option>₹2,500+/hr</option></select>
+      <button class="btn bp bsm">Search</button>
+    </div>
+    <div class="chip-row"><div class="chip act">All</div><div class="chip">Top Rated</div><div class="chip">Available Now</div><div class="chip">React</div><div class="chip">Python</div><div class="chip">UI/UX</div><div class="chip">Mobile Dev</div><div class="chip">Data Science</div></div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:18px">Showing <strong>147 freelancers</strong> matching your search</div>
+    <div class="fg">
+      <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c2">RS</div><div><div class="fn">Rahul Sharma</div><div class="ft">Full Stack Developer</div><div class="fr">₹2,500/hr</div></div></div><div class="fsk"><span class="sk">React</span><span class="sk">Node.js</span><span class="sk">MongoDB</span><span class="sk">AWS</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.9</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">87</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">98%</div><div class="fstl">Success</div></div></div></div>
+      <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c7">SM</div><div><div class="fn">Sneha Mehta</div><div class="ft">React Native Dev</div><div class="fr">₹2,200/hr</div></div></div><div class="fsk"><span class="sk">React Native</span><span class="sk">iOS</span><span class="sk">Android</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.8</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">54</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">99%</div><div class="fstl">Success</div></div></div></div>
+      <div class="fc"><span class="bav off">Busy</span><div class="fch"><div class="fav c3">VK</div><div><div class="fn">Vikram Kumar</div><div class="ft">Python & ML Engineer</div><div class="fr">₹3,000/hr</div></div></div><div class="fsk"><span class="sk">Python</span><span class="sk">TensorFlow</span><span class="sk">FastAPI</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 5.0</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">38</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">100%</div><div class="fstl">Success</div></div></div></div>
+      <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c5">PN</div><div><div class="fn">Priya Nair</div><div class="ft">UI/UX Designer</div><div class="fr">₹1,800/hr</div></div></div><div class="fsk"><span class="sk">Figma</span><span class="sk">Branding</span><span class="sk">Motion</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.8</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">63</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">97%</div><div class="fstl">Success</div></div></div></div>
+      <div class="fc"><span class="bav on">Available</span><div class="fch"><div class="fav c8">RG</div><div><div class="fn">Rohan Gupta</div><div class="ft">DevOps Engineer</div><div class="fr">₹2,800/hr</div></div></div><div class="fsk"><span class="sk">Docker</span><span class="sk">Kubernetes</span><span class="sk">CI/CD</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.7</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">45</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">96%</div><div class="fstl">Success</div></div></div></div>
+      <div class="fc"><span class="bav off">Busy</span><div class="fch"><div class="fav c4">NA</div><div><div class="fn">Neha Agarwal</div><div class="ft">Content Strategist</div><div class="fr">₹900/hr</div></div></div><div class="fsk"><span class="sk">SEO Writing</span><span class="sk">Copywriting</span><span class="sk">Strategy</span></div><div class="fst"><div class="fc-s"><div class="fstv">⭐ 4.9</div><div class="fstl">Rating</div></div><div class="fc-s"><div class="fstv">120</div><div class="fstl">Projects</div></div><div class="fc-s"><div class="fstv">99%</div><div class="fstl">Success</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="page pv" id="p-history">
+    <div class="mainS">
+      <div>
+        <div class="sh"><div class="stitle">Project Timeline & History</div></div>
+        <div class="card tl">
+          <div class="tli"><div class="tll"><div class="tld" style="background:#f0fdf4;font-size:19px">✅</div><div class="tlln"></div></div><div class="tlc"><div class="tlt">Payment Released — ₹50,000</div><div class="tls">E-Commerce App · Milestone 3 · Rahul Sharma</div><div class="tld2">Dec 28, 2024 · 3:45 PM</div><span class="ts ts-ok" style="margin-top:7px;display:inline-block">Completed</span></div></div>
+          <div class="tli"><div class="tll"><div class="tld" style="background:#eff6ff;font-size:19px">🔍</div><div class="tlln"></div></div><div class="tlc"><div class="tlt">Deliverable Under Review</div><div class="tls">Brand Identity · Logo & Style Guide · Priya Nair</div><div class="tld2">Dec 27, 2024 · 11:20 AM</div><span class="ts ts-rv" style="margin-top:7px;display:inline-block">Under Review</span></div></div>
+          <div class="tli"><div class="tll"><div class="tld" style="background:#eff6ff;font-size:19px">💬</div><div class="tlln"></div></div><div class="tlc"><div class="tlt">Proposal Accepted</div><div class="tls">SEO Campaign · 3-month contract · Amit Joshi</div><div class="tld2">Dec 25, 2024 · 9:00 AM</div><span class="ts ts-ac" style="margin-top:7px;display:inline-block">Active</span></div></div>
+          <div class="tli"><div class="tll"><div class="tld" style="background:#fffbeb;font-size:19px">📩</div><div class="tlln"></div></div><div class="tlc"><div class="tlt">Job Posted — Python Developer</div><div class="tls">Received 12 proposals in 24 hours</div><div class="tld2">Dec 22, 2024 · 2:00 PM</div><span class="ts ts-pn" style="margin-top:7px;display:inline-block">Awaiting Hire</span></div></div>
+          <div class="tli"><div class="tll"><div class="tld" style="background:#f0fdf4;font-size:19px">🏆</div><div class="tlln"></div></div><div class="tlc"><div class="tlt">Project Completed Successfully</div><div class="tls">Mobile App Redesign · 5-star review · Sneha Mehta</div><div class="tld2">Dec 15, 2024 · 6:30 PM</div><span class="ts ts-ok" style="margin-top:7px;display:inline-block">Completed</span></div></div>
+          <div class="tli"><div class="tll"><div class="tld" style="background:#f0fdf4;font-size:19px">✅</div></div><div class="tlc"><div class="tlt">Payment Released — ₹30,000</div><div class="tls">Mobile App Redesign · Final Milestone · Sneha Mehta</div><div class="tld2">Dec 14, 2024 · 4:00 PM</div><span class="ts ts-ok" style="margin-top:7px;display:inline-block">Completed</span></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sh"><div class="stitle">Spending Summary</div></div>
+        <div class="card" style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:12px"><div style="font-size:12px;color:var(--t2)">This Month</div><div style="font-family:var(--fd);font-size:20px;font-weight:800">₹45,000</div></div>
+          <div style="font-size:12px;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:7px"><span>Development</span><span style="font-weight:600;color:var(--t1)">₹25,000</span></div><div class="pb" style="margin-bottom:12px"><div class="pf" style="width:56%;background:#3b82f6"></div></div>
+          <div style="font-size:12px;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:7px"><span>Design</span><span style="font-weight:600;color:var(--t1)">₹12,000</span></div><div class="pb" style="margin-bottom:12px"><div class="pf" style="width:27%;background:#8b5cf6"></div></div>
+          <div style="font-size:12px;color:var(--t2);display:flex;justify-content:space-between;margin-bottom:7px"><span>Marketing</span><span style="font-weight:600;color:var(--t1)">₹8,000</span></div><div class="pb"><div class="pf" style="width:18%;background:var(--gold)"></div></div>
+        </div>
+        <div class="sh"><div class="stitle">Completed Jobs</div></div>
+        <div class="jc"><div class="jl" style="background:#eff6ff">📱</div><div class="ji"><div class="jtt">Mobile App Redesign</div><div class="jco" style="color:var(--ok)">✓ Completed · Dec 2024</div><div class="jtag"><span class="jtg">Sneha Mehta</span><span class="jtg">⭐ 5.0</span></div></div><div style="text-align:right"><div class="jbg">₹80K</div><div class="jbgl">Total paid</div></div></div>
+        <div class="jc"><div class="jl" style="background:#f0fdf4">🌐</div><div class="ji"><div class="jtt">Corporate Website</div><div class="jco" style="color:var(--ok)">✓ Completed · Nov 2024</div><div class="jtag"><span class="jtg">Vikram Kumar</span><span class="jtg">⭐ 4.9</span></div></div><div style="text-align:right"><div class="jbg">₹55K</div><div class="jbgl">Total paid</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="page pv" id="p-messages" style="padding:0">
+    <div class="chatlay">
+      <div class="clist">
+        <div class="clh"><h3>Messages</h3><div style="margin-top:9px;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:7px 11px;display:flex;gap:7px"><span style="color:var(--t3)">🔍</span><input style="border:none;background:transparent;font-size:12.5px;outline:none;width:100%" placeholder="Search..."></div></div>
+        <div class="ci active"><div class="cav c5">PN</div><div class="cii"><div class="cin">Priya Nair</div><div class="cim">I've uploaded the final logo files!</div></div><div class="cit">2m</div></div>
+        <div class="ci"><div class="cav c2">RS</div><div class="cii"><div class="cin">Rahul Sharma</div><div class="cim">Backend API is ready for testing</div></div><div class="cit">1h</div></div>
+        <div class="ci"><div class="cav c4">AJ</div><div class="cii"><div class="cin">Amit Joshi</div><div class="cim">Week 1 SEO report attached</div></div><div class="cit">3h</div></div>
+        <div class="ci"><div class="cav c3">VK</div><div class="cii"><div class="cin">Vikram Kumar</div><div class="cim">Can we schedule a call tomorrow?</div></div><div class="cit">2d</div></div>
+      </div>
+      <div class="cwin">
+        <div class="chdr">
+          <div class="cav c5" style="width:42px;height:42px;border-radius:12px;font-size:15px">PN</div>
+          <div><div style="font-weight:600;font-size:14px">Priya Nair</div><div style="font-size:11px;color:var(--ok)">● Online · Brand Identity Project</div></div>
+          <div style="margin-left:auto;display:flex;gap:8px"><button class="btn bs bsm">📁 Files</button><button class="btn bs bsm">📞 Call</button></div>
+        </div>
+        <div class="cmsgs" id="cmsgs">
+          <div class="msg recv"><div class="mb">Hi Alex! Working on the final logo — really happy with how it turned out 🎨</div><div class="mt">10:30 AM</div></div>
+          <div class="msg sent"><div class="mb">That's great! Can you share the files? I'm curious about the color palette.</div><div class="mt">10:35 AM</div></div>
+          <div class="msg recv"><div class="mb">Of course! Deep navy + coral accent — matches your brand perfectly. Uploading now!</div><div class="mt">10:37 AM</div></div>
+          <div class="msg recv"><div class="mb">📎 brand-identity-final.fig  📎 logo-exports.zip</div><div class="mt">10:38 AM</div></div>
+          <div class="msg sent"><div class="mb">These look incredible! Let me review with the team and get back to you EOD.</div><div class="mt">10:45 AM</div></div>
+          <div class="msg recv"><div class="mb">I've uploaded the final logo files! Take your time reviewing 😊</div><div class="mt">Just now</div></div>
+        </div>
+        <div class="cinb"><button class="btn bs bsm" style="padding:10px 11px">📎</button><input class="cinput" type="text" placeholder="Type a message..." id="cinp"><button class="sendbtn" onclick="sendMsg()">➤</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOBS -->
+  <div class="page pv" id="p-jobs">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <div class="chip-row" style="margin:0"><div class="chip act">All Jobs</div><div class="chip">Active (3)</div><div class="chip">Completed (9)</div><div class="chip">Draft (2)</div></div>
+      <button class="btn bp">+ Post New Job</button>
+    </div>
+    <div class="jc"><div class="jl" style="background:#fff0f3">🛒</div><div class="ji"><div class="jtt">E-Commerce Platform Development</div><div class="jco">Posted Dec 20 · <span style="color:var(--ok)">3 proposals</span></div><div class="jtag"><span class="jtg">React</span><span class="jtg">Node.js</span><span class="ts ts-ac" style="font-size:10px">Active</span></div></div><div style="text-align:right"><div class="jbg">₹1.2L</div><div class="jbgl">Fixed price</div><button class="btn bs bsm" style="margin-top:9px">View Proposals</button></div></div>
+    <div class="jc"><div class="jl" style="background:#fdf4ff">🎨</div><div class="ji"><div class="jtt">Brand Identity & Logo Design</div><div class="jco">Posted Dec 18 · 1 hired</div><div class="jtag"><span class="jtg">Figma</span><span class="jtg">Branding</span><span class="ts ts-rv" style="font-size:10px">Review</span></div></div><div style="text-align:right"><div class="jbg">₹35K</div><div class="jbgl">Fixed price</div><button class="btn bs bsm" style="margin-top:9px">View Project</button></div></div>
+    <div class="jc"><div class="jl" style="background:#fffbeb">📈</div><div class="ji"><div class="jtt">3-Month SEO & Content Strategy</div><div class="jco">Posted Dec 24 · 1 hired</div><div class="jtag"><span class="jtg">SEO</span><span class="jtg">Content</span><span class="ts ts-pn" style="font-size:10px">Pending</span></div></div><div style="text-align:right"><div class="jbg">₹1,200/hr</div><div class="jbgl">Hourly</div><button class="btn bs bsm" style="margin-top:9px">View Project</button></div></div>
+    <div class="jc" style="border-style:dashed;background:var(--s2)"><div class="jl" style="background:var(--bd)">🐍</div><div class="ji"><div class="jtt">Python ML Engineer — Draft</div><div class="jco" style="color:var(--t3)">Not published yet</div><div class="jtag"><span class="jtg">Python</span><span class="jtg">Machine Learning</span></div></div><div style="text-align:right"><button class="btn bp bsm" style="margin-top:9px">Publish Job</button></div></div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="page pv" id="p-projects">
+    <div class="sg" style="margin-bottom:24px">
+      <div class="sc acc"><div class="sico acc">🚀</div><div class="sv">2</div><div class="sl">Active Projects</div></div>
+      <div class="sc bl"><div class="sico bl">⏳</div><div class="sv">68%</div><div class="sl">Avg Completion</div></div>
+      <div class="sc gd"><div class="sico gd">💰</div><div class="sv">₹75K</div><div class="sl">Funds in Escrow</div></div>
+      <div class="sc gn"><div class="sico gn">📅</div><div class="sv">18d</div><div class="sl">Avg Days Left</div></div>
+    </div>
+    <div class="stitle" style="margin-bottom:18px">Active Projects</div>
+    <div class="twoC">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px;align-items:flex-start"><div><div style="font-family:var(--fd);font-size:17px;font-weight:700">E-Commerce App</div><div style="color:var(--t2);font-size:12px;margin-top:3px">Fixed Price · ₹1,20,000</div></div><span class="ts ts-ac">Active</span></div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px"><div class="fav c2" style="width:42px;height:42px;border-radius:11px;font-size:14px">RS</div><div><div style="font-size:13.5px;font-weight:500">Rahul Sharma</div><div style="font-size:11.5px;color:var(--t2)">Full Stack Developer · ⭐ 4.9</div></div><button class="btn bs bsm" style="margin-left:auto" onclick="sp('messages')">Message</button></div>
+        <div style="font-size:12px;display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--t2)">Overall Progress</span><span style="font-weight:600">68%</span></div><div class="pb" style="height:10px"><div class="pf" style="width:68%;background:#3b82f6"></div></div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:18px;border-top:1px solid var(--bd);padding-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>✅ UI Design</span><span style="color:var(--ok);font-weight:500">Done</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>✅ Frontend Dev</span><span style="color:var(--ok);font-weight:500">Done</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>🔵 Backend API</span><span style="color:#3b82f6;font-weight:500">In Progress</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>⬜ Testing & QA</span><span style="color:var(--t3)">Pending</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>⬜ Deployment</span><span style="color:var(--t3)">Pending</span></div>
+        </div>
+        <div style="font-size:11px;color:var(--t3);margin-top:12px">Due: January 15, 2025</div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px;align-items:flex-start"><div><div style="font-family:var(--fd);font-size:17px;font-weight:700">Brand Identity</div><div style="color:var(--t2);font-size:12px;margin-top:3px">Fixed Price · ₹35,000</div></div><span class="ts ts-rv">Review</span></div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:18px"><div class="fav c5" style="width:42px;height:42px;border-radius:11px;font-size:14px">PN</div><div><div style="font-size:13.5px;font-weight:500">Priya Nair</div><div style="font-size:11.5px;color:var(--t2)">UI/UX Designer · ⭐ 4.8</div></div><button class="btn bs bsm" style="margin-left:auto" onclick="sp('messages')">Message</button></div>
+        <div style="font-size:12px;display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--t2)">Overall Progress</span><span style="font-weight:600">90%</span></div><div class="pb" style="height:10px"><div class="pf" style="width:90%;background:#8b5cf6"></div></div>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-top:18px;border-top:1px solid var(--bd);padding-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>✅ Brand Research</span><span style="color:var(--ok);font-weight:500">Done</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>✅ Logo Concepts</span><span style="color:var(--ok);font-weight:500">Done</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>✅ Color & Typography</span><span style="color:var(--ok);font-weight:500">Done</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px"><span>🔵 Final Files</span><span style="color:#8b5cf6;font-weight:500">Under Review</span></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:9px"><button class="btn bp bsm" style="flex:1">✅ Approve</button><button class="btn bs bsm" style="flex:1">Request Revision</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="page pv" id="p-profile">
+    <div class="card" style="padding:0;overflow:hidden;margin-bottom:22px">
+      <div style="background:linear-gradient(160deg,#1a1a2e 0%,#0f3460 100%);padding:36px 28px;display:flex;align-items:flex-end;gap:22px">
+        <div class="uav c1" style="width:90px;height:90px;border-radius:18px;font-size:30px;font-family:var(--fd);font-weight:800;border:3px solid rgba(255,255,255,.2)">AK</div>
+        <div><div style="font-family:var(--fd);font-size:22px;font-weight:800;color:#fff">Alex Kumar</div><div style="color:rgba(255,255,255,.6);font-size:13px;margin-top:3px">📍 Belagavi, Karnataka · Client since Jan 2023</div><div style="display:flex;gap:22px;margin-top:14px"><div><div style="font-family:var(--fd);font-size:19px;font-weight:700;color:#fff">12</div><div style="font-size:11px;color:rgba(255,255,255,.5)">Projects</div></div><div><div style="font-family:var(--fd);font-size:19px;font-weight:700;color:#fff">₹2.4L</div><div style="font-size:11px;color:rgba(255,255,255,.5)">Spent</div></div><div><div style="font-family:var(--fd);font-size:19px;font-weight:700;color:#fff">47</div><div style="font-size:11px;color:rgba(255,255,255,.5)">Hired</div></div><div><div style="font-family:var(--fd);font-size:19px;font-weight:700;color:#fff">4.9⭐</div><div style="font-size:11px;color:rgba(255,255,255,.5)">Avg Rating</div></div></div></div>
+        <div style="margin-left:auto;display:flex;gap:9px"><button class="btn bo">Edit Profile</button><button class="btn bp">Post a Job</button></div>
+      </div>
+      <div style="padding:26px"><div class="twoC"><div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:10px">About</div><p style="font-size:13.5px;color:var(--t2);line-height:1.7">Tech entrepreneur building innovative solutions. Passionate about hiring the best freelance talent. Worked with 47+ freelancers across development, design, and marketing.</p></div><div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:10px">Account Details</div><div style="display:flex;flex-direction:column;gap:9px;font-size:13px"><div style="display:flex;gap:11px"><span style="color:var(--t3);width:90px">Email</span><span>alex@example.com</span></div><div style="display:flex;gap:11px"><span style="color:var(--t3);width:90px">Phone</span><span>+91 98765 43210</span></div><div style="display:flex;gap:11px"><span style="color:var(--t3);width:90px">Payment</span><span style="color:var(--ok)">✓ Verified</span></div><div style="display:flex;gap:11px"><span style="color:var(--t3);width:90px">Plan</span><span>Pro · 2 years</span></div></div></div></div></div>
+    </div>
+    <div class="sh"><div class="stitle">Reviews Left by Alex</div></div>
+    <div class="rev"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px"><div class="uav c2" style="width:38px;height:38px;border-radius:11px;font-size:13px">RS</div><div><div style="font-size:13.5px;font-weight:600">Rahul Sharma</div><div style="color:var(--gold);font-size:13px;margin-top:2px">★★★★★</div></div><div style="margin-left:auto;font-size:11px;color:var(--t3)">Dec 2024</div></div><p style="font-size:13px;color:var(--t2);line-height:1.6">Exceptional work! Rahul delivered the backend API ahead of schedule with clean, documented code. Highly recommend for React/Node projects.</p></div>
+    <div class="rev"><div style="display:flex;align-items:center;gap:11px;margin-bottom:11px"><div class="uav c7" style="width:38px;height:38px;border-radius:11px;font-size:13px">SM</div><div><div style="font-size:13.5px;font-weight:600">Sneha Mehta</div><div style="color:var(--gold);font-size:13px;margin-top:2px">★★★★★</div></div><div style="margin-left:auto;font-size:11px;color:var(--t3)">Nov 2024</div></div><p style="font-size:13px;color:var(--t2);line-height:1.6">Sneha is a rockstar! The mobile app exceeded every expectation. Perfect communication, zero revisions needed. Will hire again!</p></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="page pv" id="p-settings">
+    <div class="twoC">
+      <div><div class="stitle" style="margin-bottom:14px">Account Settings</div>
+        <div class="card" style="margin-bottom:18px">
+          <div style="font-weight:600;font-size:14px;margin-bottom:14px">Personal Information</div>
+          <div class="fg2"><label class="fl">Full Name</label><input type="text" class="fi" value="Alex Kumar"></div>
+          <div class="fg2"><label class="fl">Email</label><input type="email" class="fi" value="alex@example.com"></div>
+          <div class="fg2"><label class="fl">Phone</label><input type="text" class="fi" value="+91 98765 43210"></div>
+          <div class="fg2"><label class="fl">Location</label><input type="text" class="fi" value="Belagavi, Karnataka, India"></div>
+          <button class="btn bp">Save Changes</button>
+        </div>
+        <div class="card"><div style="font-weight:600;font-size:14px;margin-bottom:14px">Security</div><div class="fg2"><label class="fl">Current Password</label><input type="password" class="fi" placeholder="••••••••"></div><div class="fg2"><label class="fl">New Password</label><input type="password" class="fi" placeholder="Min. 8 characters"></div><button class="btn bs">Update Password</button></div>
+      </div>
+      <div><div class="stitle" style="margin-bottom:14px">Preferences</div>
+        <div class="card" style="margin-bottom:18px">
+          <div style="font-weight:600;font-size:14px;margin-bottom:14px">Notifications</div>
+          <div style="display:flex;flex-direction:column;gap:15px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;font-weight:500">Email notifications</div><div style="font-size:11.5px;color:var(--t2)">Project updates, messages</div></div><div style="width:42px;height:22px;background:var(--acc);border-radius:100px;position:relative;cursor:pointer"><div style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;font-weight:500">New proposals</div><div style="font-size:11.5px;color:var(--t2)">When freelancers apply</div></div><div style="width:42px;height:22px;background:var(--acc);border-radius:100px;position:relative;cursor:pointer"><div style="position:absolute;right:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%"></div></div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:13.5px;font-weight:500">Payment alerts</div><div style="font-size:11.5px;color:var(--t2)">Transactions and invoices</div></div><div style="width:42px;height:22px;background:var(--bd);border-radius:100px;position:relative;cursor:pointer"><div style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%"></div></div></div>
+          </div>
+        </div>
+        <div class="card"><div style="font-weight:600;font-size:14px;margin-bottom:14px">Payment Methods</div><div style="padding:13px;border:1px solid var(--bd);border-radius:9px;display:flex;gap:11px;margin-bottom:11px;align-items:center"><span style="font-size:22px">💳</span><div><div style="font-size:13.5px;font-weight:500">•••• •••• •••• 4242</div><div style="font-size:11.5px;color:var(--t2)">Visa · Expires 12/26</div></div><span style="margin-left:auto;background:#f0fdf4;color:#16a34a;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;border:1px solid #bbf7d0">Default</span></div><button class="btn bs bsm">+ Add Payment Method</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ===== 1. USER NEEDS ===== -->
+  <!-- ============================================================ -->
+  <div class="page pv" id="p-needs">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 1 of 5</div>
+      <h1>Identify User Needs</h1>
+      <p>User needs are the foundation of the entire design process. By understanding who our users are, what problems they face, and what goals they want to achieve, we can design a platform that truly solves real-world problems.</p>
+    </div>
+    <div class="twoC" style="margin-bottom:26px">
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:6px">🎯 Problem Statement</div>
+        <p style="font-size:13.5px;color:var(--t2);line-height:1.7;margin-bottom:14px">Small businesses and individuals need a <strong style="color:var(--t1)">fast, trustworthy, and simple</strong> way to find skilled freelancers and manage projects — without the complexity, risk, or time wasted of traditional hiring.</p>
+        <div style="background:var(--s3);border-left:4px solid var(--acc);border-radius:0 8px 8px 0;padding:13px 16px;font-size:13px;color:var(--t2);font-style:italic;line-height:1.6">"I need to find a reliable React developer quickly. I don't have time to post jobs on 5 platforms, vet 40 proposals, and risk hiring the wrong person."</div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:14px">🔍 Research Methods Used</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:#fff0f3;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">🗣️</div><div><div style="font-size:13.5px;font-weight:600">User Interviews (12 participants)</div><div style="font-size:12px;color:var(--t2);margin-top:2px">Spoke with 8 clients + 4 freelancers to understand pain points</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">📋</div><div><div style="font-size:13.5px;font-weight:600">Survey (87 responses)</div><div style="font-size:12px;color:var(--t2);margin-top:2px">Online survey about hiring habits and freelancing experience</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:#f0fdf4;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">🏢</div><div><div style="font-size:13.5px;font-weight:600">Competitive Analysis</div><div style="font-size:12px;color:var(--t2);margin-top:2px">Analysed Upwork, Fiverr, Freelancer.com for gaps</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="width:36px;height:36px;border-radius:10px;background:#fffbeb;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0">👁️</div><div><div style="font-size:13.5px;font-weight:600">Contextual Observation</div><div style="font-size:12px;color:var(--t2);margin-top:2px">Watched clients navigate competitor apps to find blockers</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sh"><div class="stitle">Key User Needs Identified</div></div>
+    <div class="threeC" style="margin-bottom:26px">
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">🔍</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Discoverability</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Clients need to quickly search, filter, and find the right freelancer by skill, budget, rating, and availability without scrolling through irrelevant profiles.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:92%;background:var(--acc)"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">92% of users rated this as critical</div></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">🛡️</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Trust & Safety</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Both clients and freelancers need verified profiles, secure payments, milestone-based escrow, and transparent reviews to feel safe transacting on the platform.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:88%;background:#3b82f6"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">88% listed trust as their top concern</div></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">📊</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Project Tracking</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Clients want real-time visibility on project milestones, deliverables, and spending. Freelancers want clear task requirements and prompt feedback on submissions.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:79%;background:#8b5cf6"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">79% struggled with tracking on other platforms</div></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">💬</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Communication</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Users need integrated, seamless messaging with file sharing, so they don't have to switch between WhatsApp, email, and the platform constantly.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:85%;background:var(--ok)"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">85% used 3+ apps for one project</div></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">⚡</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Speed of Hiring</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Clients need to go from "I have a project idea" to "work has started" in under 24 hours. Long vetting cycles are a dealbreaker for fast-moving businesses.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:76%;background:var(--gold)"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">76% abandoned a platform due to slow process</div></div>
+      <div class="card"><div style="font-size:24px;margin-bottom:12px">💰</div><div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:8px">Fair Pricing</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Clients need budget-based filtering and transparent pricing. Freelancers need fair platform fees and on-time payment without disputes or delays.</p><div class="pb" style="margin-top:14px"><div class="pf" style="width:83%;background:#ec4899"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">83% felt other platforms were too expensive</div></div>
+    </div>
+    <div class="card">
+      <div style="font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:16px">📌 Pain Points Mapped to Features</div>
+      <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead><tr style="background:var(--s2)"><th style="text-align:left;padding:11px 14px;font-weight:600;border-bottom:2px solid var(--bd)">Pain Point</th><th style="text-align:left;padding:11px 14px;font-weight:600;border-bottom:2px solid var(--bd)">Who Faces It</th><th style="text-align:left;padding:11px 14px;font-weight:600;border-bottom:2px solid var(--bd)">SkillBridge Solution</th><th style="text-align:left;padding:11px 14px;font-weight:600;border-bottom:2px solid var(--bd)">Platform Screen</th></tr></thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:11px 14px;color:var(--t2)">Can't find the right freelancer fast</td><td style="padding:11px 14px">Clients</td><td style="padding:11px 14px">Smart search + skill filters + availability badge</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">Browse Talent</span></td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:11px 14px;color:var(--t2)">Fear of fraud or bad quality work</td><td style="padding:11px 14px">Clients</td><td style="padding:11px 14px">Verified profiles, escrow payment, reviews system</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">Freelancer Profile</span></td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:11px 14px;color:var(--t2)">No visibility on project progress</td><td style="padding:11px 14px">Clients</td><td style="padding:11px 14px">Milestone tracker with progress bars and status</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">Active Projects</span></td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:11px 14px;color:var(--t2)">Switching between too many apps</td><td style="padding:11px 14px">Both</td><td style="padding:11px 14px">Integrated messaging with file sharing</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">Messages</span></td></tr>
+          <tr style="border-bottom:1px solid var(--bd)"><td style="padding:11px 14px;color:var(--t2)">No record of past work history</td><td style="padding:11px 14px">Both</td><td style="padding:11px 14px">Full timeline of projects, payments, reviews</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">History & Tracking</span></td></tr>
+          <tr><td style="padding:11px 14px;color:var(--t2)">Missed notifications and deadlines</td><td style="padding:11px 14px">Both</td><td style="padding:11px 14px">Smart alerts for milestones, messages, payments</td><td style="padding:11px 14px"><span class="ts ts-ac" style="font-size:10px">Notifications</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+
+  <!-- ===== 2. PERSONAS ===== -->
+  <div class="page pv" id="p-personas">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 2 of 5</div>
+      <h1>User Personas</h1>
+      <p>Personas are fictional but data-driven representations of our key user types. Created from real interview and survey data, they help us design empathetically and make decisions grounded in actual user behaviour and goals.</p>
+    </div>
+
+    <!-- PERSONA 1 -->
+    <div style="font-family:var(--fd);font-size:18px;font-weight:800;margin-bottom:16px">Persona 1 — The Client</div>
+    <div class="persona">
+      <div class="persona-top">
+        <div class="p-av c1">AK</div>
+        <div>
+          <div class="p-name">Alex Kumar</div>
+          <div class="p-role">Tech Entrepreneur & Client</div>
+          <div class="p-meta">Age 32 · Belagavi, Karnataka · Startup Founder<br>Education: B.Tech, VTU · Income: ₹12L/year<br>Tech literacy: High · Platforms used: LinkedIn, Upwork, WhatsApp</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-size:12px;color:var(--t3);margin-bottom:6px">Personality</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Introvert</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:70%;height:100%;background:var(--acc);border-radius:100px"></div></div><span style="color:var(--t2)">Extrovert</span></div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Thinking</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:85%;height:100%;background:#3b82f6;border-radius:100px"></div></div><span style="color:var(--t2)">Feeling</span></div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Risk-averse</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:55%;height:100%;background:var(--ok);border-radius:100px"></div></div><span style="color:var(--t2)">Risk-taker</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="pb-sec">
+          <div class="pb-title">🎯 Goals</div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Hire skilled developers fast without long recruitment processes</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Track project milestones and spending in one place</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Build a reliable pool of freelancers to work with repeatedly</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Get high-quality work within tight startup budgets</div></div>
+        </div>
+        <div class="pb-sec">
+          <div class="pb-title">😤 Frustrations</div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>Vetting 50+ proposals is time-consuming and exhausting</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>Freelancers ghosting mid-project with no warning</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>No single tool for chat, payments, and project tracking</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>Hidden platform fees that inflate actual project costs</div></div>
+        </div>
+        <div class="pb-sec">
+          <div class="pb-title">📱 Behaviours</div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Checks work tools 6–8 times daily on mobile</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Makes hiring decisions based on portfolio + reviews</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Prefers WhatsApp/chat over long email threads</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Runs 3–5 projects simultaneously with small team</div></div>
+        </div>
+      </div>
+      <div class="quote-block">"I just want to find someone good, pay them fairly, and know the project is on track — without having to manage 4 different apps to do it."</div>
+    </div>
+
+    <!-- PERSONA 2 -->
+    <div style="font-family:var(--fd);font-size:18px;font-weight:800;margin-bottom:16px;margin-top:8px">Persona 2 — The Freelancer</div>
+    <div class="persona">
+      <div class="persona-top">
+        <div class="p-av c5">PN</div>
+        <div>
+          <div class="p-name">Priya Nair</div>
+          <div class="p-role">Freelance UI/UX Designer</div>
+          <div class="p-meta">Age 27 · Pune, Maharashtra · Independent Freelancer<br>Education: BDes, Symbiosis · Income: ₹6–9L/year<br>Tech literacy: High · Platforms: Behance, Dribbble, Fiverr</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          <div style="font-size:12px;color:var(--t3);margin-bottom:6px">Personality</div>
+          <div style="display:flex;flex-direction:column;gap:5px;font-size:12px">
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Introvert</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:40%;height:100%;background:var(--acc);border-radius:100px"></div></div><span style="color:var(--t2)">Extrovert</span></div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Thinking</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:60%;height:100%;background:#3b82f6;border-radius:100px"></div></div><span style="color:var(--t2)">Feeling</span></div>
+            <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="color:var(--t2)">Detail</span><div style="width:80px;height:5px;background:var(--bd);border-radius:100px"><div style="width:90%;height:100%;background:#8b5cf6;border-radius:100px"></div></div><span style="color:var(--t2)">Big-picture</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="persona-body">
+        <div class="pb-sec">
+          <div class="pb-title">🎯 Goals</div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Find consistent, well-paying clients who value design</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Build long-term relationships with repeat clients</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Get paid on time with zero payment disputes</div></div>
+          <div class="pb-item"><div class="pb-dot gn"></div><div>Manage 3–4 projects simultaneously without burnout</div></div>
+        </div>
+        <div class="pb-sec">
+          <div class="pb-title">😤 Frustrations</div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>Clients who disappear after project completion without paying</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>Unclear briefs that lead to endless revision cycles</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>High platform commission eating into earnings (20–30%)</div></div>
+          <div class="pb-item"><div class="pb-dot acc"></div><div>No way to showcase work quality beyond star ratings</div></div>
+        </div>
+        <div class="pb-sec">
+          <div class="pb-title">📱 Behaviours</div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Works from home 5 days/week, client calls on Fridays</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Uses Figma daily, shares prototypes via link</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Applies to 8–10 jobs per week, wins 2–3</div></div>
+          <div class="pb-item"><div class="pb-dot bl"></div><div>Checks earnings and project status every morning</div></div>
+        </div>
+      </div>
+      <div class="quote-block">"I just want clear project briefs, timely feedback, and payment that isn't delayed. If a platform can give me that, I'll use it forever."</div>
+    </div>
+  </div>
+
+  <!-- ===== 3. STORYBOARD ===== -->
+  <div class="page pv" id="p-storyboard">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 3 of 5</div>
+      <h1>Storyboard</h1>
+      <p>A storyboard visualises the end-to-end user journey as a sequence of scenes — showing context, emotions, actions, and outcomes. This helps identify design opportunities and empathise with users at each touchpoint.</p>
+    </div>
+
+    <div class="sh" style="margin-bottom:20px"><div class="stitle">Storyboard A — Alex Hires a Freelancer (Client Journey)</div></div>
+    <div class="sb-grid" style="margin-bottom:32px">
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">1</div><div class="sb-icon">😫</div><div class="sb-step-title">The Problem</div><div class="sb-step-desc">Alex needs a React developer urgently. He's been searching for 2 weeks across 3 platforms with no luck. Deadline is in 10 days.</div></div>
+        <div class="sb-user-quote">"I'm running out of time and still have no developer. This is stressful!"</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">2</div><div class="sb-icon">🔍</div><div class="sb-step-title">Discovers SkillBridge</div><div class="sb-step-desc">A colleague recommends SkillBridge. Alex signs up in 2 minutes, sets his budget, and sees 147 pre-vetted React developers instantly.</div></div>
+        <div class="sb-user-quote">"Wow, these are all verified profiles with real reviews. Much better!"</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">3</div><div class="sb-icon">💼</div><div class="sb-step-title">Posts the Job</div><div class="sb-step-desc">Alex posts a clear job brief in 5 minutes. The guided form helps him write requirements, set milestones, and define budget.</div></div>
+        <div class="sb-user-quote">"The form actually helped me think through what I really need."</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">4</div><div class="sb-icon">📩</div><div class="sb-step-title">Receives Proposals</div><div class="sb-step-desc">Within 4 hours, 8 quality proposals arrive. SkillBridge auto-ranks them by match score. Alex reviews top 3 and chats with Rahul.</div></div>
+        <div class="sb-user-quote">"I can see exactly who is best suited. No endless scrolling!"</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">5</div><div class="sb-icon">🤝</div><div class="sb-step-title">Hires & Starts</div><div class="sb-step-desc">Alex hires Rahul, funds escrow, and the project starts same day. Milestones are set. Both parties are aligned on expectations.</div></div>
+        <div class="sb-user-quote">"We're already working. This took 6 hours, not 2 weeks!"</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">6</div><div class="sb-icon">📊</div><div class="sb-step-title">Tracks Progress</div><div class="sb-step-desc">Alex checks the dashboard daily. Milestone 1 is complete. He reviews, approves, and ₹25,000 is released automatically to Rahul.</div></div>
+        <div class="sb-user-quote">"I can see exactly where things stand. No anxiety at all."</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">7</div><div class="sb-icon">🏆</div><div class="sb-step-title">Project Delivered!</div><div class="sb-step-desc">Project is completed 2 days early. Alex leaves a 5-star review. The full history — all messages, files, payments — is saved.</div></div>
+        <div class="sb-user-quote">"Best freelancing experience ever. I'm saving Rahul to hire again!"</div>
+        <div class="sb-arrow">→</div>
+      </div>
+      <div class="sb-step">
+        <div class="sb-step-top"><div class="sb-num">8</div><div class="sb-icon">🔁</div><div class="sb-step-title">Returns & Rehires</div><div class="sb-step-desc">2 months later, Alex has a new project. He opens SkillBridge and rehires Rahul in 1 click from his "Saved Freelancers" list.</div></div>
+        <div class="sb-user-quote">"This is now my go-to platform. It just works."</div>
+      </div>
+    </div>
+
+    <div class="sh" style="margin-bottom:20px"><div class="stitle">Storyboard B — Priya Gets Hired (Freelancer Journey)</div></div>
+    <div class="sb-grid">
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">1</div><div class="sb-icon">😕</div><div class="sb-step-title">Low Income Month</div><div class="sb-step-desc">Priya earned less this month — 2 clients cancelled. She needs new, reliable clients without high platform commission.</div></div><div class="sb-user-quote">"Fiverr's 20% fee is killing me. I need a better platform."</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">2</div><div class="sb-icon">✨</div><div class="sb-step-title">Creates Profile</div><div class="sb-step-desc">Priya builds her SkillBridge profile with her Figma portfolio, sets her hourly rate, and gets a "Verified Designer" badge in 10 mins.</div></div><div class="sb-user-quote">"This profile looks professional. Clients will trust me here."</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">3</div><div class="sb-icon">🔔</div><div class="sb-step-title">Matched to Jobs</div><div class="sb-step-desc">SkillBridge notifies Priya of 5 matching job posts. She reviews the clear briefs, picks the best fit, and submits a proposal.</div></div><div class="sb-user-quote">"The briefs actually have all the info I need. No guesswork!"</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">4</div><div class="sb-icon">🎉</div><div class="sb-step-title">Gets Hired!</div><div class="sb-step-desc">Alex hires Priya the same day. Milestones are clear. Payment is in escrow — she knows she'll get paid when she delivers.</div></div><div class="sb-user-quote">"I can see the money is secured. I can focus on the design work."</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">5</div><div class="sb-icon">💬</div><div class="sb-step-title">Clear Communication</div><div class="sb-step-desc">Priya and Alex chat in the built-in messenger. She shares Figma links, gets timely feedback, and revises efficiently.</div></div><div class="sb-user-quote">"Everything is in one place. No more 'can you resend that file?' moments."</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">6</div><div class="sb-icon">💰</div><div class="sb-step-title">Gets Paid Instantly</div><div class="sb-step-desc">Milestone approved. ₹17,500 is transferred to Priya's account within 2 hours. No waiting 30 days like other platforms.</div></div><div class="sb-user-quote">"Instant payment! This is amazing. I feel valued and respected."</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">7</div><div class="sb-icon">⭐</div><div class="sb-step-title">Earns Great Review</div><div class="sb-step-desc">Alex gives Priya 5 stars with a detailed review. Her profile rank improves. She starts appearing in "Top Designers" searches.</div></div><div class="sb-user-quote">"My profile is growing. More clients are reaching out!"</div><div class="sb-arrow">→</div></div>
+      <div class="sb-step"><div class="sb-step-top"><div class="sb-num">8</div><div class="sb-icon">📈</div><div class="sb-step-title">Career Grows</div><div class="sb-step-desc">3 months later, Priya has 6 regular clients, earns ₹1.2L/month, and has turned down projects because she's fully booked.</div></div><div class="sb-user-quote">"SkillBridge changed my freelance career completely."</div></div>
+    </div>
+  </div>
+
+  <!-- ===== 4. WIREFRAMES ===== -->
+  <div class="page pv" id="p-wireframes">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 4a of 5</div>
+      <h1>Wireframes</h1>
+      <p>Wireframes are low-detail structural blueprints showing layout, hierarchy, and navigation — without colour or visual design. They represent the skeletal structure of each screen and are used to test information architecture before adding visual design.</p>
+    </div>
+    <div class="twoC">
+
+      <!-- WF: LOGIN -->
+      <div class="card">
+        <div class="wf-title">Screen 1 — Login Page</div>
+        <div class="wf-frame">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;height:280px">
+            <div style="background:#ccc;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:8px">
+              <div style="background:#888;height:16px;width:60%;border-radius:3px"></div>
+              <div style="background:#aaa;height:10px;width:90%;border-radius:3px;margin-top:8px"></div>
+              <div style="background:#aaa;height:10px;width:80%;border-radius:3px"></div>
+              <div style="background:#aaa;height:10px;width:85%;border-radius:3px"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px">
+                <div style="background:#bbb;height:28px;border-radius:5px;display:flex;align-items:center;padding:0 10px;gap:8px"><div style="width:16px;height:16px;border-radius:50%;background:#888"></div><div style="flex:1;height:8px;background:#aaa;border-radius:3px"></div></div>
+                <div style="background:#bbb;height:28px;border-radius:5px;display:flex;align-items:center;padding:0 10px;gap:8px"><div style="width:16px;height:16px;border-radius:50%;background:#888"></div><div style="flex:1;height:8px;background:#aaa;border-radius:3px"></div></div>
+                <div style="background:#bbb;height:28px;border-radius:5px;display:flex;align-items:center;padding:0 10px;gap:8px"><div style="width:16px;height:16px;border-radius:50%;background:#888"></div><div style="flex:1;height:8px;background:#aaa;border-radius:3px"></div></div>
+              </div>
+            </div>
+            <div style="background:#e8e8e8;border-radius:6px;padding:14px;display:flex;flex-direction:column;gap:8px">
+              <div style="background:#aaa;height:14px;width:70%;border-radius:3px"></div>
+              <div style="background:#ccc;height:8px;width:100%;border-radius:3px"></div>
+              <div style="display:flex;gap:5px;margin:5px 0">
+                <div style="flex:1;background:#bbb;height:36px;border-radius:5px;display:flex;align-items:center;justify-content:center"><div style="font-size:9px;color:#666;font-weight:700">CLIENT</div></div>
+                <div style="flex:1;background:#ddd;height:36px;border-radius:5px;display:flex;align-items:center;justify-content:center"><div style="font-size:9px;color:#999;font-weight:700">FREELANCER</div></div>
+              </div>
+              <div style="background:#ccc;height:30px;border-radius:4px"></div>
+              <div style="background:#ccc;height:30px;border-radius:4px"></div>
+              <div style="background:#aaa;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center"><div style="font-size:9px;color:#fff;font-weight:700">SIGN IN →</div></div>
+              <div style="display:flex;align-items:center;gap:5px;margin:2px 0"><div style="flex:1;height:1px;background:#ccc"></div><div style="font-size:9px;color:#999">or</div><div style="flex:1;height:1px;background:#ccc"></div></div>
+              <div style="background:#ddd;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center"><div style="font-size:9px;color:#777">G Continue with Google</div></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#888">
+            <span>← Left: Features Panel</span><span>Right: Login Form →</span>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Two-column split. Left = brand/features. Right = auth form with role toggle (Client/Freelancer). Clear CTA at bottom.</div>
+      </div>
+
+      <!-- WF: DASHBOARD -->
+      <div class="card">
+        <div class="wf-title">Screen 2 — Dashboard</div>
+        <div class="wf-frame">
+          <div style="display:flex;gap:8px;height:280px">
+            <div style="width:52px;background:#ccc;border-radius:6px;padding:8px;display:flex;flex-direction:column;gap:6px">
+              <div style="background:#888;height:12px;border-radius:3px"></div>
+              <div style="height:1px;background:#aaa"></div>
+              <div style="background:#aaa;height:8px;border-radius:2px"></div>
+              <div style="background:#777;height:8px;border-radius:2px"></div>
+              <div style="background:#aaa;height:8px;border-radius:2px"></div>
+              <div style="background:#aaa;height:8px;border-radius:2px"></div>
+              <div style="background:#aaa;height:8px;border-radius:2px"></div>
+              <div style="background:#aaa;height:8px;border-radius:2px"></div>
+              <div style="height:1px;background:#aaa;margin-top:auto"></div>
+              <div style="width:24px;height:24px;border-radius:50%;background:#888"></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+              <div style="background:#ccc;height:26px;border-radius:4px;display:flex;align-items:center;padding:0 10px;gap:8px"><div style="flex:1;height:8px;background:#aaa;border-radius:3px"></div><div style="width:18px;height:18px;border-radius:50%;background:#aaa"></div></div>
+              <div style="background:#888;height:44px;border-radius:5px;padding:8px;display:flex;align-items:center;justify-content:space-between"><div><div style="background:#aaa;height:8px;width:80px;border-radius:3px;margin-bottom:4px"></div><div style="background:#777;height:6px;width:120px;border-radius:3px"></div></div><div style="display:flex;gap:5px"><div style="background:#aaa;width:50px;height:20px;border-radius:3px"></div><div style="background:#666;width:50px;height:20px;border-radius:3px"></div></div></div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px">
+                <div style="background:#ddd;height:48px;border-radius:5px"></div>
+                <div style="background:#ddd;height:48px;border-radius:5px"></div>
+                <div style="background:#ddd;height:48px;border-radius:5px"></div>
+                <div style="background:#ddd;height:48px;border-radius:5px"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 80px;gap:7px;flex:1">
+                <div style="display:flex;flex-direction:column;gap:5px">
+                  <div style="background:#ccc;height:8px;width:80px;border-radius:3px"></div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+                    <div style="background:#e0e0e0;border-radius:5px;height:50px"></div>
+                    <div style="background:#e0e0e0;border-radius:5px;height:50px"></div>
+                    <div style="background:#e0e0e0;border-radius:5px;height:50px"></div>
+                  </div>
+                  <div style="background:#ccc;height:8px;width:80px;border-radius:3px;margin-top:4px"></div>
+                  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+                    <div style="background:#e0e0e0;border-radius:5px;height:60px"></div>
+                    <div style="background:#e0e0e0;border-radius:5px;height:60px"></div>
+                    <div style="background:#e0e0e0;border-radius:5px;height:60px"></div>
+                  </div>
+                </div>
+                <div style="background:#e0e0e0;border-radius:5px;display:flex;flex-direction:column;padding:6px;gap:4px">
+                  <div style="background:#ccc;height:6px;border-radius:2px;width:100%"></div>
+                  <div style="background:#bbb;height:24px;border-radius:3px;display:flex;align-items:flex-end;padding:2px;gap:2px"><div style="flex:1;background:#999;height:30%"></div><div style="flex:1;background:#999;height:60%"></div><div style="flex:1;background:#999;height:80%"></div><div style="flex:1;background:#999;height:50%"></div></div>
+                  <div style="background:#ccc;height:6px;border-radius:2px;margin-top:4px"></div>
+                  <div style="background:#d5d5d5;height:6px;border-radius:2px"></div>
+                  <div style="background:#d5d5d5;height:6px;border-radius:2px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Fixed sidebar + topbar. Hero banner → stat cards row → 2-column: (projects + freelancers grid) / (chart + activity feed).</div>
+      </div>
+
+      <!-- WF: BROWSE -->
+      <div class="card">
+        <div class="wf-title">Screen 3 — Browse Talent</div>
+        <div class="wf-frame">
+          <div style="display:flex;flex-direction:column;gap:7px;height:260px">
+            <div style="background:#ccc;height:32px;border-radius:5px;display:flex;align-items:center;padding:0 8px;gap:6px"><div style="flex:2;height:10px;background:#aaa;border-radius:3px"></div><div style="width:50px;height:18px;background:#bbb;border-radius:3px"></div><div style="width:50px;height:18px;background:#bbb;border-radius:3px"></div><div style="width:36px;height:22px;background:#888;border-radius:3px"></div></div>
+            <div style="display:flex;gap:5px"><div style="background:#888;height:16px;width:30px;border-radius:10px"></div><div style="background:#ddd;height:16px;width:50px;border-radius:10px"></div><div style="background:#ddd;height:16px;width:60px;border-radius:10px"></div><div style="background:#ddd;height:16px;width:40px;border-radius:10px"></div><div style="background:#ddd;height:16px;width:55px;border-radius:10px"></div></div>
+            <div style="background:#ddd;height:8px;width:140px;border-radius:3px"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1">
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px;display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:4px;align-items:center"><div style="width:24px;height:24px;border-radius:7px;background:#aaa"></div><div><div style="background:#bbb;height:6px;width:40px;border-radius:2px;margin-bottom:3px"></div><div style="background:#ccc;height:5px;width:55px;border-radius:2px"></div></div></div><div style="display:flex;gap:3px;margin-top:4px"><div style="background:#ccc;height:10px;width:28px;border-radius:3px"></div><div style="background:#ccc;height:10px;width:24px;border-radius:3px"></div></div><div style="display:flex;gap:6px;margin-top:auto"><div style="flex:1;height:5px;background:#bbb;border-radius:2px"></div><div style="flex:1;height:5px;background:#bbb;border-radius:2px"></div><div style="flex:1;height:5px;background:#bbb;border-radius:2px"></div></div></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px"></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px"></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px"></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px"></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Filter bar → category chips → result count → 3-column freelancer card grid. Each card: avatar, name, skills, stats.</div>
+      </div>
+
+      <!-- WF: HISTORY -->
+      <div class="card">
+        <div class="wf-title">Screen 4 — History & Tracking</div>
+        <div class="wf-frame">
+          <div style="display:grid;grid-template-columns:1fr 80px;gap:7px;height:260px">
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <div style="background:#ccc;height:10px;width:100px;border-radius:3px"></div>
+              <div style="background:#e0e0e0;border-radius:5px;flex:1;padding:10px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:7px;background:#aaa;flex-shrink:0"></div><div style="flex:1"><div style="background:#ccc;height:7px;width:80%;border-radius:2px;margin-bottom:4px"></div><div style="background:#ddd;height:6px;width:90%;border-radius:2px;margin-bottom:3px"></div><div style="background:#ddd;height:6px;width:60%;border-radius:2px"></div></div></div>
+                <div style="width:2px;height:14px;background:#d0d0d0;margin-left:13px"></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:7px;background:#aaa;flex-shrink:0"></div><div style="flex:1"><div style="background:#ccc;height:7px;width:70%;border-radius:2px;margin-bottom:4px"></div><div style="background:#ddd;height:6px;width:85%;border-radius:2px"></div></div></div>
+                <div style="width:2px;height:14px;background:#d0d0d0;margin-left:13px"></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:7px;background:#aaa;flex-shrink:0"></div><div style="flex:1"><div style="background:#ccc;height:7px;width:75%;border-radius:2px;margin-bottom:4px"></div><div style="background:#ddd;height:6px;width:80%;border-radius:2px"></div></div></div>
+                <div style="width:2px;height:14px;background:#d0d0d0;margin-left:13px"></div>
+                <div style="display:flex;gap:8px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:7px;background:#bbb;flex-shrink:0"></div><div style="flex:1"><div style="background:#ccc;height:7px;width:65%;border-radius:2px;margin-bottom:4px"></div><div style="background:#ddd;height:6px;width:70%;border-radius:2px"></div></div></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="background:#ccc;height:10px;border-radius:3px;width:90%"></div>
+              <div style="background:#e0e0e0;border-radius:5px;padding:8px;flex:1;display:flex;flex-direction:column;gap:5px">
+                <div style="background:#ccc;height:6px;border-radius:2px"></div>
+                <div style="background:#aaa;height:12px;border-radius:2px"></div>
+                <div style="height:1px;background:#d0d0d0"></div>
+                <div style="background:#ddd;height:5px;border-radius:2px"></div>
+                <div style="background:#ccc;height:5px;border-radius:100px;width:80%"></div>
+                <div style="background:#ddd;height:5px;border-radius:2px"></div>
+                <div style="background:#ccc;height:5px;border-radius:100px;width:60%"></div>
+              </div>
+              <div style="background:#ccc;height:10px;border-radius:3px;width:80%"></div>
+              <div style="background:#ddd;height:40px;border-radius:5px"></div>
+              <div style="background:#ddd;height:40px;border-radius:5px"></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Two-column: Left = vertical timeline with icons/connectors. Right = spending pie/bars + past completed job list.</div>
+      </div>
+
+      <!-- WF: MESSAGES -->
+      <div class="card">
+        <div class="wf-title">Screen 5 — Messages</div>
+        <div class="wf-frame">
+          <div style="display:grid;grid-template-columns:80px 1fr;gap:0;height:260px;border:1px solid #ccc;border-radius:6px;overflow:hidden">
+            <div style="background:#d0d0d0;padding:8px;display:flex;flex-direction:column;gap:4px"><div style="background:#bbb;height:24px;border-radius:4px;margin-bottom:6px"></div><div style="background:#bbb;height:30px;border-radius:4px;display:flex;align-items:center;padding:0 4px;gap:4px"><div style="width:16px;height:16px;border-radius:50%;background:#aaa"></div><div style="flex:1"><div style="background:#aaa;height:4px;border-radius:2px;margin-bottom:3px"></div><div style="background:#c0c0c0;height:3px;border-radius:2px;width:80%"></div></div></div><div style="background:#c8c8c8;height:30px;border-radius:4px"></div><div style="background:#c8c8c8;height:30px;border-radius:4px"></div><div style="background:#c8c8c8;height:30px;border-radius:4px"></div></div>
+            <div style="background:#eee;display:flex;flex-direction:column"><div style="background:#ddd;height:34px;display:flex;align-items:center;padding:0 10px;gap:6px"><div style="width:22px;height:22px;border-radius:50%;background:#bbb"></div><div><div style="background:#ccc;height:6px;width:60px;border-radius:2px;margin-bottom:3px"></div><div style="background:#9ecf9e;height:4px;width:40px;border-radius:2px"></div></div></div><div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:6px"><div style="background:#fff;border-radius:8px;border-radius:8px 8px 2px 8px;padding:6px;max-width:70%;font-size:9px;color:#888;border:1px solid #ddd">Hello! I've started the design.</div><div style="background:#999;border-radius:8px 8px 8px 2px;padding:6px;max-width:70%;font-size:9px;color:#fff;align-self:flex-end">Looks great, keep going!</div><div style="background:#fff;border-radius:8px 8px 2px 8px;padding:6px;max-width:70%;font-size:9px;color:#888;border:1px solid #ddd">Final files uploaded 📎</div></div><div style="background:#ddd;height:28px;display:flex;align-items:center;padding:0 8px;gap:6px"><div style="flex:1;background:#ccc;height:16px;border-radius:8px"></div><div style="width:22px;height:22px;border-radius:50%;background:#888"></div></div></div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Chat list (left) + message window (right). Header with contact info. Scrollable bubbles. Input bar at bottom with send button.</div>
+      </div>
+
+      <!-- WF: NOTIFICATIONS -->
+      <div class="card">
+        <div class="wf-title">Screen 6 — Notifications Panel</div>
+        <div class="wf-frame">
+          <div style="display:flex;justify-content:flex-end;height:260px">
+            <div style="width:55%;background:#e8e8e8;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:7px">
+              <div style="display:flex;justify-content:space-between;align-items:center"><div style="background:#999;height:10px;width:70px;border-radius:3px"></div><div style="background:#ccc;width:18px;height:18px;border-radius:4px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:9px;color:#888"><span>5 unread</span><span style="color:#999">Mark all read</span></div>
+              <div style="background:#ffd8de;border-radius:6px;padding:8px;display:flex;gap:7px"><div style="width:24px;height:24px;border-radius:7px;background:#ffacb7;flex-shrink:0"></div><div><div style="background:#ffb3bf;height:6px;width:70px;border-radius:2px;margin-bottom:3px"></div><div style="background:#ffc9d1;height:5px;width:90px;border-radius:2px"></div><div style="background:#ffd5da;height:4px;width:50px;border-radius:2px;margin-top:3px"></div></div></div>
+              <div style="background:#ffd8de;border-radius:6px;padding:8px;display:flex;gap:7px"><div style="width:24px;height:24px;border-radius:7px;background:#ffacb7;flex-shrink:0"></div><div><div style="background:#ffb3bf;height:6px;width:60px;border-radius:2px;margin-bottom:3px"></div><div style="background:#ffc9d1;height:5px;width:85px;border-radius:2px"></div></div></div>
+              <div style="background:#e0e0e0;border-radius:6px;padding:8px;display:flex;gap:7px"><div style="width:24px;height:24px;border-radius:7px;background:#ccc;flex-shrink:0"></div><div><div style="background:#ccc;height:6px;width:60px;border-radius:2px;margin-bottom:3px"></div><div style="background:#d5d5d5;height:5px;width:80px;border-radius:2px"></div></div></div>
+              <div style="background:#e0e0e0;border-radius:6px;padding:8px;display:flex;gap:7px"><div style="width:24px;height:24px;border-radius:7px;background:#ccc;flex-shrink:0"></div><div><div style="background:#ccc;height:6px;width:55px;border-radius:2px;margin-bottom:3px"></div><div style="background:#d5d5d5;height:5px;width:75px;border-radius:2px"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--t2);line-height:1.6;margin-top:10px"><strong>Layout:</strong> Slide-in panel from right. Header + unread count + "mark all read". Unread items highlighted in pink. Read items in grey.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 5. PROTOTYPES ===== -->
+  <div class="page pv" id="p-prototypes">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 4b of 5</div>
+      <h1>Lo-fidelity & Hi-fidelity Prototypes</h1>
+      <p>Prototyping moves from rough sketches to detailed interactive designs. Lo-fi prototypes test structure and flow quickly. Hi-fi prototypes closely resemble the final product and are used for user testing and stakeholder approval.</p>
+    </div>
+
+    <div class="twoC" style="margin-bottom:28px">
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:6px">📝 Lo-Fidelity Prototype</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px">Black & white, hand-sketch style. No colour. Focus on layout structure, button placement, content zones, and navigation flow. Used for rapid iteration.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:11px;color:var(--t2)">
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>Quick to create</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>Easy to change</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>Tests structure</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>No visual polish</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>No interactivity</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>Limited realism</div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:16px;font-weight:700;margin-bottom:6px">🎨 Hi-Fidelity Prototype</div>
+        <p style="font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:14px">Pixel-perfect, full-colour interactive prototype. Matches the final product in look and feel. Used for user testing, developer handoff, and stakeholder demos.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:11px;color:var(--t2)">
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>Realistic feel</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>Interactive flows</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--ok);border-radius:50%"></div>User testable</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>Time intensive</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>Changes costly</div>
+          <div style="display:flex;align-items:center;gap:6px"><div style="width:8px;height:8px;background:var(--acc);border-radius:50%"></div>Needs design skill</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="stitle">Lo-Fidelity Screens (Login + Dashboard)</div></div>
+    <div class="twoC" style="margin-bottom:28px">
+      <!-- LO FI LOGIN -->
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--t2)">Lo-fi: Login Screen</div>
+        <div class="lofi-screen">
+          <div class="lofi-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div style="flex:1;text-align:center;font-size:10px;color:#aaa">SkillBridge — Login</div></div>
+          <div class="lofi-body">
+            <div class="lf-box" style="height:28px;margin-bottom:10px"><span>[ LOGO ] SkillBridge</span></div>
+            <div style="display:flex;gap:5px;margin-bottom:10px">
+              <div class="lf-box" style="flex:1;height:32px;border:2px solid #333"><span>CLIENT ☑</span></div>
+              <div class="lf-box" style="flex:1;height:32px"><span>FREELANCER</span></div>
+            </div>
+            <div style="font-size:10px;color:#666;margin-bottom:4px">Email Address</div>
+            <div class="lf-box" style="height:28px;margin-bottom:8px;border:1.5px solid #333"><span>email@example.com</span></div>
+            <div style="font-size:10px;color:#666;margin-bottom:4px">Password</div>
+            <div class="lf-box" style="height:28px;margin-bottom:8px"><span>••••••••</span></div>
+            <div class="lf-btn">[ SIGN IN ]</div>
+            <div style="text-align:center;font-size:9px;color:#999;margin:6px 0">——— or ———</div>
+            <div class="lf-box" style="height:28px;margin-bottom:6px"><span>[ G ] Continue with Google</span></div>
+            <div style="text-align:center;font-size:10px;color:#888;margin-top:8px">Don't have an account? <u>Sign Up</u></div>
+          </div>
+        </div>
+      </div>
+      <!-- LO FI DASHBOARD -->
+      <div>
+        <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--t2)">Lo-fi: Dashboard Screen</div>
+        <div class="lofi-screen">
+          <div class="lofi-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><div style="flex:1;text-align:center;font-size:10px;color:#aaa">SkillBridge — Dashboard</div></div>
+          <div class="lofi-body">
+            <div class="lf-box" style="height:36px;margin-bottom:8px"><span>[ Welcome Banner ] Good morning, Alex!</span></div>
+            <div class="lf-row" style="margin-bottom:8px">
+              <div class="lf-box" style="height:40px"><span>📊 12 Projects</span></div>
+              <div class="lf-box" style="height:40px"><span>👥 47 Hired</span></div>
+            </div>
+            <div class="lf-row" style="margin-bottom:8px">
+              <div class="lf-box" style="height:40px"><span>💰 ₹2.4L</span></div>
+              <div class="lf-box" style="height:40px"><span>⭐ 4.9 Rating</span></div>
+            </div>
+            <div style="font-size:10px;color:#666;margin-bottom:5px">Active Projects</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px">
+              <div class="lf-card"><div style="font-size:9px;font-weight:700">E-Commerce</div><div style="background:#ddd;height:4px;border-radius:2px;margin-top:4px"><div style="background:#333;height:4px;border-radius:2px;width:68%"></div></div><div style="font-size:8px;color:#888;margin-top:3px">68% done</div></div>
+              <div class="lf-card"><div style="font-size:9px;font-weight:700">Brand ID</div><div style="background:#ddd;height:4px;border-radius:2px;margin-top:4px"><div style="background:#333;height:4px;border-radius:2px;width:90%"></div></div><div style="font-size:8px;color:#888;margin-top:3px">90% done</div></div>
+              <div class="lf-card"><div style="font-size:9px;font-weight:700">SEO Camp.</div><div style="background:#ddd;height:4px;border-radius:2px;margin-top:4px"><div style="background:#333;height:4px;border-radius:2px;width:25%"></div></div><div style="font-size:8px;color:#888;margin-top:3px">25% done</div></div>
+            </div>
+            <div style="font-size:10px;color:#666;margin-bottom:5px">Top Freelancers</div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <div class="lf-box" style="height:28px"><span>[ RS ] Rahul Sharma — React Dev — ₹2,500/hr ⭐4.9</span></div>
+              <div class="lf-box" style="height:28px"><span>[ PN ] Priya Nair — UI/UX — ₹1,800/hr ⭐4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="stitle">Hi-Fidelity Screens — This Platform IS the Hi-fi Prototype</div></div>
+    <div class="card" style="margin-bottom:24px;background:linear-gradient(135deg,#f8f7ff,#fff0f3);border-color:var(--acc)">
+      <div style="display:flex;gap:20px;align-items:center">
+        <div style="font-size:40px">🎨</div>
+        <div>
+          <div style="font-family:var(--fd);font-size:17px;font-weight:700;margin-bottom:6px">The Entire SkillBridge Website = Hi-fidelity Prototype</div>
+          <p style="font-size:13px;color:var(--t2);line-height:1.6">Every screen you can navigate on this platform — Dashboard, Browse Talent, Messages, History, Projects — is the fully interactive hi-fidelity prototype. It includes real typography (Syne + DM Sans), the complete colour system (Navy + Coral accent), animations, hover states, interactive chat, clickable navigation, and working notification panels.</p>
+        </div>
+      </div>
+    </div>
+    <div class="threeC">
+      <div class="card" style="text-align:center;cursor:pointer" onclick="sp('dashboard')">
+        <div style="font-size:28px;margin-bottom:10px">📊</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">Dashboard</div>
+        <div style="font-size:12px;color:var(--t2)">Stats, projects, freelancers, activity</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">View Screen →</div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="sp('browse')">
+        <div style="font-size:28px;margin-bottom:10px">🔍</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">Browse Talent</div>
+        <div style="font-size:12px;color:var(--t2)">Search, filter, freelancer cards</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">View Screen →</div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="sp('messages')">
+        <div style="font-size:28px;margin-bottom:10px">💬</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">Messages</div>
+        <div style="font-size:12px;color:var(--t2)">Chat with file sharing</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">View Screen →</div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="sp('history')">
+        <div style="font-size:28px;margin-bottom:10px">🕐</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">History & Tracking</div>
+        <div style="font-size:12px;color:var(--t2)">Timeline, spending, past jobs</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">View Screen →</div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="sp('projects')">
+        <div style="font-size:28px;margin-bottom:10px">🚀</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">Active Projects</div>
+        <div style="font-size:12px;color:var(--t2)">Milestones, progress, approvals</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">View Screen →</div>
+      </div>
+      <div class="card" style="text-align:center;cursor:pointer" onclick="openN()">
+        <div style="font-size:28px;margin-bottom:10px">🔔</div>
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:5px">Notifications</div>
+        <div style="font-size:12px;color:var(--t2)">Alerts, milestones, messages</div>
+        <div class="btn bp bsm" style="margin-top:12px;display:inline-flex">Open Panel →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 6. UX GUIDELINES ===== -->
+  <div class="page pv" id="p-uxguidelines">
+    <div class="ux-hero">
+      <div class="ux-tag">UX Process — Step 5 of 5</div>
+      <h1>UX Guidelines Applied</h1>
+      <p>UX guidelines are evidence-based design principles that ensure usability, accessibility, and a consistent user experience. SkillBridge follows established heuristics (Nielsen's 10) alongside platform-specific design decisions.</p>
+    </div>
+
+    <div class="sh"><div class="stitle">Nielsen's 10 Usability Heuristics — Applied to SkillBridge</div></div>
+    <div class="ux-g-grid" style="margin-bottom:28px">
+      <div class="ux-g-card"><div class="ux-g-ico">👁️</div><div class="ux-g-title">1. Visibility of System Status</div><div class="ux-g-desc">Users always know what's happening. Progress bars show project completion (68%, 90%). Status badges show Active/Review/Pending. Notification dot on the bell icon. Real-time "Online" status in chat.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🌍</div><div class="ux-g-title">2. Match the Real World</div><div class="ux-g-desc">Language mirrors how users actually think. "Post a Job" not "Create Listing". "Browse Talent" not "View Users". Emoji icons (💼🔍💬) match mental models. Indian currency (₹) for local users.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🎮</div><div class="ux-g-title">3. User Control & Freedom</div><div class="ux-g-desc">Users can always navigate back via sidebar. Notification panel has explicit close (✕) button. "Request Revision" option alongside "Approve" on milestones. Draft job saves before publishing.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">📏</div><div class="ux-g-title">4. Consistency & Standards</div><div class="ux-g-desc">All buttons use the same style system. All cards use the same border-radius (16px), shadow, and spacing. Status badges use the same colour vocabulary throughout the entire app.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🛡️</div><div class="ux-g-title">5. Error Prevention</div><div class="ux-g-desc">Jobs can be saved as drafts before posting. Escrow holds payment until client approves work — prevents premature payment. Milestone structure prevents scope creep by setting expectations upfront.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🧠</div><div class="ux-g-title">6. Recognition Over Recall</div><div class="ux-g-desc">Sidebar always shows all navigation options — users never need to remember where to go. Freelancer cards show all key info (name, skills, rate, rating) without clicking through to profile first.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">⚡</div><div class="ux-g-title">7. Flexibility & Efficiency</div><div class="ux-g-desc">Power users can use chip filters and search together. Notification panel provides direct shortcuts to relevant screens. "Message" button on project cards skips navigation to chat directly.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🎨</div><div class="ux-g-title">8. Aesthetic & Minimalist Design</div><div class="ux-g-desc">White backgrounds with generous whitespace. Only essential information shown on cards. Secondary info (full bio, all reviews) is one click deeper. No decorative elements without purpose.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">🔧</div><div class="ux-g-title">9. Help Users Recover from Errors</div><div class="ux-g-desc">Clear status labels show what state a project is in. "Request Revision" gives clients a path when deliverables don't meet expectations. Draft status lets users fix jobs before publishing.</div></div>
+      <div class="ux-g-card"><div class="ux-g-ico">📖</div><div class="ux-g-title">10. Help & Documentation</div><div class="ux-g-desc">Guided job posting form helps clients write better briefs with prompts. Milestone templates guide first-time users. Placeholder text in forms shows example inputs to guide users.</div></div>
+    </div>
+
+    <div class="sh"><div class="stitle">Visual Design System</div></div>
+    <div class="twoC" style="margin-bottom:24px">
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:14px">🎨 Colour Palette</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:10px">Every colour has a defined semantic meaning. Never used arbitrarily.</div>
+        <div class="color-swatch">
+          <div class="sw" style="background:#1a1a2e;width:56px;height:56px"><span>Primary</span></div>
+          <div class="sw" style="background:#e94560;width:56px;height:56px"><span>Accent</span></div>
+          <div class="sw" style="background:#0f3460;width:56px;height:56px"><span>Acc2</span></div>
+          <div class="sw" style="background:#22c55e;width:56px;height:56px"><span>Success</span></div>
+          <div class="sw" style="background:#f5a623;width:56px;height:56px"><span>Gold</span></div>
+          <div class="sw" style="background:#3b82f6;width:56px;height:56px"><span>Info</span></div>
+          <div class="sw" style="background:#8b5cf6;width:56px;height:56px"><span>Purple</span></div>
+          <div class="sw" style="background:#f8f7ff;width:56px;height:56px;border:1px solid #e8e8f0"><span style="color:#666">Surface</span></div>
+        </div>
+        <div style="margin-top:16px;font-size:12.5px;color:var(--t2);line-height:1.6">
+          <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span><strong>Navy (#1a1a2e)</strong> — sidebar, primary text, hero backgrounds</span></div>
+          <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span><strong>Coral Red (#e94560)</strong> — primary CTA, accent, active nav, badges</span></div>
+          <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span><strong>Green (#22c55e)</strong> — success states, "available" badge, completed items</span></div>
+          <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span><strong>Gold (#f5a623)</strong> — ratings, priority badges, warnings</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:15px;font-weight:700;margin-bottom:14px">🔤 Typography System</div>
+        <div style="font-size:12px;color:var(--t2);margin-bottom:10px">Two typefaces. Each with a clear role. Never mixed inappropriately.</div>
+        <div class="typo-row">
+          <div class="ty"><div class="ty-label">Display — Syne (Headings, Titles, Numbers)</div><div class="ty-sample" style="font-family:var(--fd);font-size:22px;font-weight:800">Syne Bold 800</div><div class="ty-sample" style="font-family:var(--fd);font-size:16px;font-weight:700">Page Titles & Stats</div></div>
+          <div class="ty"><div class="ty-label">Body — DM Sans (Content, UI Labels, Buttons)</div><div class="ty-sample" style="font-size:15px;font-weight:500">DM Sans Medium — Buttons & Labels</div><div class="ty-sample" style="font-size:13.5px;color:var(--t2)">DM Sans Regular — Body text, descriptions</div></div>
+          <div class="ty"><div class="ty-label">Scale — 6 sizes with purpose</div><div style="display:flex;flex-direction:column;gap:3px">
+            <div style="font-family:var(--fd);font-size:24px;font-weight:800;line-height:1">Aa 24px — Page title</div>
+            <div style="font-family:var(--fd);font-size:18px;font-weight:700;line-height:1">Aa 18px — Section title</div>
+            <div style="font-size:15px;font-weight:500;line-height:1">Aa 15px — Card heading</div>
+            <div style="font-size:13px;color:var(--t2);line-height:1">Aa 13px — Body / label</div>
+            <div style="font-size:11px;color:var(--t3);line-height:1">Aa 11px — Caption / badge</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="stitle">Component & Spacing Guidelines</div></div>
+    <div class="threeC" style="margin-bottom:24px">
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:12px">📦 Component Rules</div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Cards: 16px radius, 1px border, 22px padding, subtle shadow</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Buttons: 10px radius, 10px×20px padding, 500 weight</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Inputs: 1.5px border, focus state changes to accent colour</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Badges: pill shape (100px radius), uppercase, 10px text</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Avatar initials: gradient background, Syne bold, rounded square</span></div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:12px">📐 Spacing System (8px base)</div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>4px — micro gaps (icon-to-label, badge padding)</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>8px — tight component spacing</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>12px — within-card item spacing</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>18–22px — card padding, section gaps</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>28–32px — page padding, section separation</span></div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:12px">♿ Accessibility Rules</div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Colour contrast: 4.5:1 minimum for all text/bg combos</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Never convey meaning by colour alone (icons + labels used)</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>All interactive elements ≥ 44×44px touch target</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Status always shown with text + colour (not colour alone)</span></div>
+        <div class="ux-g-rule"><div class="ux-g-chk">✓</div><span>Responsive layout for mobile, tablet, and desktop</span></div>
+      </div>
+    </div>
+
+    <div class="sh"><div class="stitle">Interaction Design Patterns</div></div>
+    <div class="twoC">
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:12px">🖱️ Micro-interactions</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">🃏</div><div><div style="font-size:13.5px;font-weight:500">Card Hover</div><div style="font-size:12px;color:var(--t2)">Freelancer cards lift 4px on hover with accent border — signals interactability without overwhelming the default state.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">🔘</div><div><div style="font-size:13.5px;font-weight:500">Button Feedback</div><div style="font-size:12px;color:var(--t2)">Primary buttons darken + lift slightly on hover. Active state (click) has scale(0.97) press effect for physical feedback.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">📊</div><div><div style="font-size:13.5px;font-weight:500">Progress Bar Animation</div><div style="font-size:12px;color:var(--t2)">Progress bars animate from 0 to their value on page load using CSS transition — draws attention to key metrics.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">🔔</div><div><div style="font-size:13.5px;font-weight:500">Notification Slide-in</div><div style="font-size:12px;color:var(--t2)">Notification panel slides in from right with 0.3s cubic-bezier transition — smooth and non-jarring for the user.</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-family:var(--fd);font-size:14px;font-weight:700;margin-bottom:12px">🗺️ Navigation Design</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">📍</div><div><div style="font-size:13.5px;font-weight:500">Fixed Sidebar</div><div style="font-size:12px;color:var(--t2)">Always visible. Active page highlighted in coral red. Grouped sections (Main / Tracking / UX Process / Account) aid findability.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">📌</div><div><div style="font-size:13.5px;font-weight:500">Sticky Topbar</div><div style="font-size:12px;color:var(--t2)">Stays at top while content scrolls. Shows current page title, global search, notifications, and user avatar at all times.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">🏷️</div><div><div style="font-size:13.5px;font-weight:500">Notification Badges</div><div style="font-size:12px;color:var(--t2)">Red dot on bell + count badges on nav items (Messages: 5, Jobs: 3) — provide glanceable awareness of pending actions.</div></div></div>
+          <div style="display:flex;gap:12px;align-items:flex-start"><div style="font-size:20px;flex-shrink:0">📱</div><div><div style="font-size:13.5px;font-weight:500">Mobile Responsive</div><div style="font-size:12px;color:var(--t2)">Sidebar collapses to hamburger menu on mobile. Cards stack to single column. Tap targets enlarged. Touch-friendly interactions.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pages -->
+</div><!-- /main -->
+</div><!-- /app -->
+
+<!-- NOTIFICATION PANEL -->
+<div class="nov" id="nov" onclick="closeN()"></div>
+<div class="np" id="np">
+  <div class="nph"><h3>🔔 Notifications</h3><button class="nclose" onclick="closeN()">✕</button></div>
+  <div style="padding:9px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd)"><div style="font-size:12px;color:var(--t2)">5 unread</div><span style="font-size:12px;color:var(--acc);cursor:pointer;font-weight:500">Mark all read</span></div>
+  <div class="nlist">
+    <div class="nitem unr"><div class="nico" style="background:#f0fdf4;font-size:17px">✅</div><div class="nib"><div class="nit">Milestone Approved</div><div class="nid">Rahul completed Backend API — ₹25,000 released from escrow.</div><div class="nit2">2 hours ago</div></div></div>
+    <div class="nitem unr"><div class="nico" style="background:#fdf4ff;font-size:17px">🎨</div><div class="nib"><div class="nit">Files Uploaded</div><div class="nid">Priya Nair has uploaded final brand identity files for your review.</div><div class="nit2">4 hours ago</div></div></div>
+    <div class="nitem unr"><div class="nico" style="background:#fff0f3;font-size:17px">📩</div><div class="nib"><div class="nit">New Proposal</div><div class="nid">You received a new proposal for "Python ML Engineer" job post.</div><div class="nit2">6 hours ago</div></div></div>
+    <div class="nitem unr"><div class="nico" style="background:#fffbeb;font-size:17px">⏰</div><div class="nib"><div class="nit">Deadline Reminder</div><div class="nid">Brand Identity project is due in 3 days. Please review and approve.</div><div class="nit2">Yesterday</div></div></div>
+    <div class="nitem unr"><div class="nico" style="background:#eff6ff;font-size:17px">💬</div><div class="nib"><div class="nit">New Message</div><div class="nid">Amit Joshi sent you the Week 1 SEO report with detailed analytics.</div><div class="nit2">Yesterday</div></div></div>
+    <div class="nitem"><div class="nico" style="background:#f0fdf4;font-size:17px">🏆</div><div class="nib"><div class="nit">Project Completed!</div><div class="nid">Mobile App Redesign with Sneha Mehta successfully completed.</div><div class="nit2">2 days ago</div></div></div>
+  </div>
+</div>
+
+</div><!-- /screen-app -->
+
+<script>
+// AUTH
+function swAuth(t){
+  document.querySelectorAll('.tabtn').forEach((b,i)=>b.classList.toggle('active',(i===0)===(t==='login')));
+  document.querySelectorAll('.ap').forEach(p=>p.classList.remove('active'));
+  document.getElementById('a-'+t).classList.add('active');
+}
+function setR(el){el.parentElement.querySelectorAll('.rb').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function goApp(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('sa').classList.add('active');
+  sp('dashboard');
+}
+
+// NAVIGATION
+const titles={dashboard:'Dashboard',browse:'Browse Talent',jobs:'My Jobs',messages:'Messages',
+  history:'History & Tracking',projects:'Active Projects',profile:'My Profile',settings:'Settings',
+  needs:'1 — User Needs',personas:'2 — Personas',storyboard:'3 — Storyboard',
+  wireframes:'4 — Wireframes',prototypes:'Lo-fi & Hi-fi Prototypes',uxguidelines:'5 — UX Guidelines'};
+function sp(n){
+  document.querySelectorAll('.pv').forEach(p=>{p.classList.remove('show');p.style.display='none'});
+  const t=document.getElementById('p-'+n);
+  if(t){t.style.display='block';t.classList.add('show')}
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(i=>{if(i.getAttribute('onclick')&&i.getAttribute('onclick').includes(n))i.classList.add('active')});
+  document.getElementById('pt').textContent=titles[n]||n;
+  document.getElementById('sb').classList.remove('mo');
+  if(n==='messages'){document.getElementById('p-messages').style.padding='0'}
+}
+
+// NOTIF
+function openN(){document.getElementById('np').classList.add('open');document.getElementById('nov').classList.add('open')}
+function closeN(){document.getElementById('np').classList.remove('open');document.getElementById('nov').classList.remove('open')}
+
+// SIDEBAR MOBILE
+function toggleSB(){document.getElementById('sb').classList.toggle('mo')}
+
+// CHIPS
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('chip')){
+    const g=e.target.parentElement;
+    g.querySelectorAll('.chip').forEach(c=>c.classList.remove('act'));
+    e.target.classList.add('act');
+  }
+});
+
+// CHAT
+document.getElementById('cinp').addEventListener('keypress',function(e){if(e.key==='Enter')sendMsg()});
+function sendMsg(){
+  const v=document.getElementById('cinp').value.trim();if(!v)return;
+  const m=document.createElement('div');m.className='msg sent';
+  m.innerHTML=`<div class="mb">${v}</div><div class="mt">Just now</div>`;
+  const c=document.getElementById('cmsgs');c.appendChild(m);
+  document.getElementById('cinp').value='';c.scrollTop=c.scrollHeight;
+}
+document.querySelectorAll('.ci').forEach(i=>i.addEventListener('click',function(){
+  document.querySelectorAll('.ci').forEach(c=>c.classList.remove('active'));this.classList.add('active');
+}));
+</script>
+</body>
+</html>
